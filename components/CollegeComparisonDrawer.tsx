@@ -80,26 +80,26 @@ export function CollegeComparisonDrawer({
 
       {/* Side-by-Side Comparison Modal */}
       {isOpenModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          <div className="relative w-full max-w-6xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fade-in text-left">
+          <div className="relative w-full max-w-5xl max-h-[90vh] bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-6">
-              <div className="flex items-center gap-2.5">
-                <div className="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/30">
                   <Scale className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                  <h3 className="text-lg font-black text-slate-900">
                     Side-by-Side College Comparison
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Evaluating {selectedItems.length} shortlisted programs across NIRF, packages, fees, and cutoffs.
+                    Evaluating {selectedItems.length} shortlisted programs across NIRF, packages, fees, and closing cutoffs.
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpenModal(false)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -109,29 +109,29 @@ export function CollegeComparisonDrawer({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800">
-                    <th className="p-3 font-bold text-slate-400 uppercase w-48">Parameter</th>
+                  <tr className="border-b border-slate-200 bg-slate-50/70">
+                    <th className="p-3.5 font-bold text-slate-500 uppercase w-48">Parameter</th>
                     {selectedItems.map((item) => (
-                      <th key={item.record.id} className="p-3 font-bold text-slate-900 dark:text-white min-w-[200px]">
+                      <th key={item.record.id} className="p-3.5 font-bold text-slate-900 min-w-[200px]">
                         <div className="space-y-1">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
                             {item.record.type}
                           </span>
-                          <div className="font-bold text-sm leading-tight">{item.record.institute}</div>
-                          <div className="text-[11px] font-normal text-slate-500">{item.record.branch}</div>
+                          <div className="font-extrabold text-sm leading-tight text-slate-900">{item.record.institute}</div>
+                          <div className="text-[11px] font-semibold text-indigo-700">{item.record.branch}</div>
                         </div>
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100">
                   {/* NIRF Ranking */}
                   <tr>
                     <td className="p-3 font-bold text-slate-500 flex items-center gap-1.5">
                       <Award className="h-4 w-4 text-amber-500" /> NIRF Rank
                     </td>
                     {selectedItems.map((item) => (
-                      <td key={item.record.id} className="p-3 font-bold text-slate-900 dark:text-white">
+                      <td key={item.record.id} className="p-3 font-bold text-slate-900">
                         #{item.record.nirfRank}
                       </td>
                     ))}
@@ -142,19 +142,27 @@ export function CollegeComparisonDrawer({
                     <td className="p-3 font-bold text-slate-500">Admission Tier</td>
                     {selectedItems.map((item) => (
                       <td key={item.record.id} className="p-3">
-                        <span className="font-extrabold text-indigo-600 dark:text-indigo-400">
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${
+                          item.chanceLabel === 'Safe'
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                            : item.chanceLabel === 'Likely'
+                            ? 'bg-amber-50 text-amber-800 border-amber-300'
+                            : item.chanceLabel === 'Reach'
+                            ? 'bg-purple-50 text-purple-800 border-purple-300'
+                            : 'bg-slate-100 text-slate-700 border-slate-300'
+                        }`}>
                           {item.chanceLabel}
                         </span>
                       </td>
                     ))}
                   </tr>
 
-                  {/* Effective Cutoff Rank */}
+                  {/* Last Year Closing Rank */}
                   <tr>
-                    <td className="p-3 font-bold text-slate-500">Effective Closing Rank</td>
+                    <td className="p-3 font-bold text-slate-500">Last Year Cutoff</td>
                     {selectedItems.map((item) => (
-                      <td key={item.record.id} className="p-3 font-bold text-slate-900 dark:text-white">
-                        CR ~{item.effectiveClosingRank.toLocaleString('en-IN')}
+                      <td key={item.record.id} className="p-3 font-bold text-slate-900">
+                        Closed at rank {item.effectiveClosingRank.toLocaleString('en-IN')}
                       </td>
                     ))}
                   </tr>
@@ -165,20 +173,8 @@ export function CollegeComparisonDrawer({
                       <Briefcase className="h-4 w-4 text-emerald-500" /> Average Package
                     </td>
                     {selectedItems.map((item) => (
-                      <td key={item.record.id} className="p-3 font-black text-emerald-600 dark:text-emerald-400">
+                      <td key={item.record.id} className="p-3 font-black text-emerald-600 text-sm">
                         {item.record.avgPackage}
-                      </td>
-                    ))}
-                  </tr>
-
-                  {/* Highest CTC */}
-                  <tr>
-                    <td className="p-3 font-bold text-slate-500 flex items-center gap-1.5">
-                      <TrendingUp className="h-4 w-4 text-indigo-500" /> Highest CTC
-                    </td>
-                    {selectedItems.map((item) => (
-                      <td key={item.record.id} className="p-3 font-bold text-slate-900 dark:text-white">
-                        {item.record.highestPackage}
                       </td>
                     ))}
                   </tr>
@@ -189,7 +185,7 @@ export function CollegeComparisonDrawer({
                       <Wallet className="h-4 w-4 text-blue-500" /> Tuition Fee
                     </td>
                     {selectedItems.map((item) => (
-                      <td key={item.record.id} className="p-3 text-slate-700 dark:text-slate-300">
+                      <td key={item.record.id} className="p-3 font-medium text-slate-700">
                         {item.record.tuitionFee}
                       </td>
                     ))}
@@ -198,11 +194,11 @@ export function CollegeComparisonDrawer({
                   {/* Location & Quota */}
                   <tr>
                     <td className="p-3 font-bold text-slate-500 flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-slate-400" /> City & Quota
+                      <MapPin className="h-4 w-4 text-slate-400" /> Campus &amp; Quota
                     </td>
                     {selectedItems.map((item) => (
-                      <td key={item.record.id} className="p-3 text-slate-600 dark:text-slate-400">
-                        {item.record.city}, {item.record.state} (Quota: {item.record.quota})
+                      <td key={item.record.id} className="p-3 text-slate-700 font-medium">
+                        {item.record.city}, {item.record.state} ({item.record.quota === 'HS' ? 'Home State' : 'Other State'})
                       </td>
                     ))}
                   </tr>
@@ -211,10 +207,11 @@ export function CollegeComparisonDrawer({
             </div>
 
             {/* Modal Footer */}
-            <div className="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Showing official verified parameter comparisons</span>
               <button
                 onClick={() => setIsOpenModal(false)}
-                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 transition"
               >
                 Close Comparison
               </button>

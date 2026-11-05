@@ -89,16 +89,16 @@ export function PreferenceListDrawer({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fade-in text-left">
+      <div className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/30">
               <ListOrdered className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white">
+              <h3 className="text-lg font-black text-slate-900">
                 Counselling Preference List Builder
               </h3>
               <p className="text-xs text-slate-500">
@@ -108,21 +108,21 @@ export function PreferenceListDrawer({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 py-3 border-b border-slate-100 dark:border-slate-800">
-          <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-2 py-3 border-b border-slate-100">
+          <span className="text-xs font-bold text-slate-700">
             Total Choices Added: {items.length}
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyClipboard}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
             >
               <Copy className="h-3.5 w-3.5" />
               <span>Copy List</span>
@@ -137,7 +137,7 @@ export function PreferenceListDrawer({
             {items.length > 0 && (
               <button
                 onClick={onClear}
-                className="px-2.5 py-1.5 rounded-xl text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+                className="px-2.5 py-1.5 rounded-xl text-xs text-rose-600 hover:bg-rose-50 transition"
               >
                 Clear All
               </button>
@@ -151,20 +151,20 @@ export function PreferenceListDrawer({
             items.map((item, idx) => (
               <div
                 key={item.id}
-                className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3 hover:border-indigo-300 transition"
+                className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 hover:border-indigo-300 transition"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-7 w-7 rounded-lg bg-indigo-600/10 text-indigo-700 dark:text-indigo-300 dark:bg-indigo-900/40 font-black text-xs flex items-center justify-center shrink-0">
+                  <div className="h-7 w-7 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 font-black text-xs flex items-center justify-center shrink-0">
                     #{idx + 1}
                   </div>
                   <div>
-                    <h5 className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
+                    <h5 className="text-xs font-bold text-slate-900 leading-tight">
                       {item.institute}
                     </h5>
                     <p className="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
                       <span>{item.branch}</span>
                       <span>•</span>
-                      <span className="font-semibold text-slate-700 dark:text-slate-300">Quota: {item.quota}</span>
+                      <span className="font-semibold text-slate-700">Quota: {item.quota}</span>
                       <span>•</span>
                       <span>CR ~{item.closingRank}</span>
                     </p>
@@ -176,7 +176,7 @@ export function PreferenceListDrawer({
                   <button
                     disabled={idx === 0}
                     onClick={() => moveItem(idx, 'up')}
-                    className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 disabled:opacity-30 disabled:hover:border-slate-200 transition"
+                    className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 disabled:opacity-30 disabled:hover:border-slate-200 transition"
                     title="Move Choice Up"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
@@ -184,14 +184,14 @@ export function PreferenceListDrawer({
                   <button
                     disabled={idx === items.length - 1}
                     onClick={() => moveItem(idx, 'down')}
-                    className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 disabled:opacity-30 disabled:hover:border-slate-200 transition"
+                    className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-400 disabled:opacity-30 disabled:hover:border-slate-200 transition"
                     title="Move Choice Down"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => onRemove(item.id)}
-                    className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition ml-1"
+                    className="p-1.5 rounded-lg border border-slate-200 text-rose-500 hover:bg-rose-50 transition ml-1"
                     title="Remove from Preference List"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -202,21 +202,21 @@ export function PreferenceListDrawer({
           ) : (
             <div className="text-center py-12 text-slate-400 text-xs">
               <Building2 className="h-10 w-10 mx-auto mb-2 opacity-40 text-slate-400" />
-              <p className="font-semibold text-slate-600 dark:text-slate-400">
+              <p className="font-semibold text-slate-600">
                 Your preference list is empty.
               </p>
               <p className="text-[11px] text-slate-400 mt-1">
-                Browse predicted colleges and click "Add to Preference List" to organize your choices.
+                Browse predicted colleges and click "Add Choice" to organize your choices.
               </p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <div className="pt-4 border-t border-slate-200 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition"
+            className="px-5 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition"
           >
             Done
           </button>

@@ -107,7 +107,7 @@ export function HeroSection({ onSelectScenario }: HeroSectionProps) {
         <div className="space-y-3">
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-slate-900 tracking-tight leading-[1.08]">
             Confused What <br />
-            <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-indigo-800 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
               To Choose?
             </span>
           </h1>
