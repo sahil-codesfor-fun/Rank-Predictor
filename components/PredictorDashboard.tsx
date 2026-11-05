@@ -322,6 +322,30 @@ export function PredictorDashboard({
       {/* FAQ Section */}
       <FAQSection config={currentConfig} />
 
+      {/* Sticky "Edit Marks" Quick Action Bar on Results Page */}
+      {analysisResult && activeInput && registeredStudent && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-md w-[92%] sm:w-auto bg-slate-950/95 text-white backdrop-blur-md px-4 py-2.5 rounded-full shadow-2xl border border-slate-800 flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>
+              AIR: <strong className="text-indigo-400">#{analysisResult.estimatedRank.toLocaleString('en-IN')}</strong>
+            </span>
+            {activeInput.marks !== undefined && (
+              <span className="text-slate-400 hidden sm:inline">({activeInput.marks} Marks)</span>
+            )}
+          </div>
+          <button
+            onClick={() => {
+              const el = document.getElementById('predictor-engine');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="px-3.5 py-1 rounded-full bg-indigo-600 hover:bg-indigo-700 font-bold text-white transition active:scale-95 text-xs whitespace-nowrap"
+          >
+            Edit Marks ↺
+          </button>
+        </div>
+      )}
+
       {/* Sticky Bottom Comparison Drawer */}
       <CollegeComparisonDrawer
         selectedItems={compareItems}

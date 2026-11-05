@@ -99,6 +99,7 @@ export interface CollegeCutoffRecord {
   type: CollegeType;
   city: string;
   counselingAuthority?: string;
+  whyThisCollege?: string;
 }
 
 export interface CollegePredictionItem {

@@ -35,6 +35,7 @@ export function PredictionForm({
 }: PredictionFormProps) {
   const config = EXAM_CONFIGS[exam];
 
+  const [isClass11Mode, setIsClass11Mode] = useState(false);
   const [mode, setMode] = useState<InputMode>(initialValues?.mode || 'marks');
   const [marks, setMarks] = useState<string>(
     initialValues?.marks !== undefined ? String(initialValues.marks) : ''
@@ -56,6 +57,18 @@ export function PredictionForm({
   );
 
   const [validationError, setValidationError] = useState<string | null>(null);
+
+  const handleClass11Toggle = (enable: boolean) => {
+    setIsClass11Mode(enable);
+    if (enable) {
+      setMode('rank');
+      if (!rank) setRank('5000');
+    } else {
+      setMode('marks');
+    }
+    setValidationError(null);
+    onReset();
+  };
 
   // When exam prop changes, reset values to avoid cross-exam stale state
   useEffect(() => {
@@ -166,57 +179,105 @@ export function PredictionForm({
   };
 
   return (
-    <div className="w-full bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/5 border border-slate-200/90 dark:border-slate-800">
+    <div className="w-full bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/5 border border-slate-200">
+      {/* Student Mode Selector: Class 12 vs Class 11 Goal Setting */}
+      <div className="mb-6 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleClass11Toggle(false)}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+              !isClass11Mode
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'bg-slate-100 text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Class 12 / Dropper (Score Predictor)
+          </button>
+          <button
+            type="button"
+            onClick={() => handleClass11Toggle(true)}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all inline-flex items-center gap-1.5 ${
+              isClass11Mode
+                ? 'bg-purple-600 text-white shadow-xs'
+                : 'bg-purple-50 text-purple-700 hover:bg-purple-100'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Class 11 Mode (Target Rank)</span>
+          </button>
+        </div>
+
+        {isClass11Mode && (
+          <span className="text-[11px] font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-200">
+            🎯 2-Year Target Planning Active
+          </span>
+        )}
+      </div>
+
+      {isClass11Mode && (
+        <div className="mb-5 p-3.5 rounded-2xl bg-purple-50/80 border border-purple-200 text-xs text-purple-900 leading-relaxed flex items-start gap-2.5 text-left">
+          <Sparkles className="h-4 w-4 text-purple-600 shrink-0 mt-0.5" />
+          <div>
+            <strong>Class 11 Student Mode:</strong> You have time on your side! Enter the <strong>Target All India Rank (AIR)</strong> you are aiming for. We will show you which flagship colleges you unlock, plus the benchmark marks and percentile needed to achieve it.
+          </div>
+        </div>
+      )}
+
       <form onSubmit={handleFormSubmit} className="space-y-6">
         {/* Header & Mode Switcher */}
         <div>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 text-left">
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <Calculator className="h-5 w-5 text-indigo-600" />
-                Score & Domicile Parameters
+                {isClass11Mode ? 'Target Rank & Goal Parameters' : 'Score & Domicile Parameters'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Choose your input metric and reservation credentials for tailored prediction.
+              <p className="text-xs text-slate-500">
+                {isClass11Mode
+                  ? 'Set your target rank goal and reservation category to preview unlocked admissions.'
+                  : 'Choose your input metric and reservation credentials for tailored prediction.'}
               </p>
             </div>
 
             {/* Segmented Mode Control */}
-            <div className="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl self-start sm:self-auto border border-slate-200 dark:border-slate-700">
-              <button
-                type="button"
-                onClick={() => handleModeChange('marks')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  mode === 'marks'
-                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                }`}
-              >
-                Marks (0–{config.maxMarks})
-              </button>
-              <button
-                type="button"
-                onClick={() => handleModeChange('percentile')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  mode === 'percentile'
-                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                }`}
-              >
-                Percentile (%ile)
-              </button>
-              <button
-                type="button"
-                onClick={() => handleModeChange('rank')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  mode === 'rank'
-                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-                }`}
-              >
-                Target Rank (AIR)
-              </button>
-            </div>
+            {!isClass11Mode && (
+              <div className="inline-flex p-1 bg-slate-100 rounded-xl self-start sm:self-auto border border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => handleModeChange('marks')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    mode === 'marks'
+                      ? 'bg-white text-indigo-600 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Marks (0–{config.maxMarks})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleModeChange('percentile')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    mode === 'percentile'
+                      ? 'bg-white text-indigo-600 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Percentile (%ile)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleModeChange('rank')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    mode === 'rank'
+                      ? 'bg-white text-indigo-600 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Target Rank (AIR)
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Primary Input Metric with Wheel Disable */}

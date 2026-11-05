@@ -660,3 +660,89 @@ export function predictColleges(
   return results.sort((a, b) => a.ratio - b.ratio);
 }
 
+/**
+ * Returns a crisp, student-friendly one-line explanation for "Why this college?"
+ */
+export function getWhyThisCollege(record: CollegeCutoffRecord, chanceLabel: ChanceLabel): string {
+  if (record.whyThisCollege) {
+    return `${record.whyThisCollege} (${chanceLabel === 'Safe' ? 'Safe option for your rank' : chanceLabel === 'Likely' ? 'Solid target for your rank' : chanceLabel === 'Reach' ? 'Competitive dream reach' : 'Long-shot option'})`;
+  }
+
+  const name = record.institute;
+  let reason = '';
+  if (name.includes('Tiruchirappalli')) {
+    reason = 'India’s #1 ranked NIT with exceptional placement records and prime campus culture.';
+  } else if (name.includes('Surathkal')) {
+    reason = 'Premier coastal NIT renowned for top CSE/circuital faculty and beachside campus.';
+  } else if (name.includes('DTU')) {
+    reason = 'Delhi’s iconic tech institution with massive tech recruiter presence and great coding culture.';
+  } else if (name.includes('NSUT')) {
+    reason = 'Elite Delhi technological university boasting top domestic & international software packages.';
+  } else if (name.includes('NIT Delhi')) {
+    reason = 'Rapidly growing national capital institute with direct access to NCR tech hubs.';
+  } else if (name.includes('IIIT')) {
+    reason = 'Specialized premier tech institute built for high-growth software and AI engineering careers.';
+  } else if (name.includes('IIT')) {
+    reason = 'Elite national flagship institution offering world-renowned faculty and alumni network.';
+  } else if (name.includes('AIIMS')) {
+    reason = 'Apex medical college in India with unmatched clinical exposure and zero tuition.';
+  } else if (name.includes('SRCC') || name.includes('Stephen')) {
+    reason = 'Top-tier DU North Campus college with unmatched peer group and marquee corporate hiring.';
+  } else if (record.type === 'NLU') {
+    reason = 'Premier National Law University with top corporate law firm recruitment.';
+  } else {
+    reason = `Reputable ${record.type} with established engineering curriculum and alumni network.`;
+  }
+
+  const status =
+    chanceLabel === 'Safe'
+      ? 'Safe choice for your rank'
+      : chanceLabel === 'Likely'
+      ? 'Strong target for your rank'
+      : chanceLabel === 'Reach'
+      ? 'Competitive reach'
+      : 'Backup option';
+
+  return `${reason} • ${status}`;
+}
+
+/**
+ * Calculates 3-year cutoff trajectory to show if admission is getting tougher or easier.
+ */
+export function getCutoffTrend(record: CollegeCutoffRecord): {
+  direction: 'tougher' | 'easier' | 'stable';
+  label: string;
+  badgeClass: string;
+} {
+  const r23 = record.closingRank2023;
+  const r25 = record.closingRank2025 ?? record.closingRank;
+  if (!r23 || !r25) {
+    return {
+      direction: 'stable',
+      label: 'Stable cutoff',
+      badgeClass: 'text-slate-700 bg-slate-100 border-slate-200',
+    };
+  }
+
+  // In Indian rank systems: a lower closing rank number means it closed earlier (harder/tougher)
+  if (r25 < r23 * 0.96) {
+    return {
+      direction: 'tougher',
+      label: 'Getting tougher',
+      badgeClass: 'text-amber-800 bg-amber-50 border-amber-200',
+    };
+  } else if (r25 > r23 * 1.04) {
+    return {
+      direction: 'easier',
+      label: 'Getting easier',
+      badgeClass: 'text-emerald-800 bg-emerald-50 border-emerald-200',
+    };
+  }
+
+  return {
+    direction: 'stable',
+    label: 'Consistent trend',
+    badgeClass: 'text-slate-700 bg-slate-100 border-slate-200',
+  };
+}
+

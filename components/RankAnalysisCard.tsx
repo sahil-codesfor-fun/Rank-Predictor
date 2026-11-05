@@ -6,11 +6,11 @@ import {
   TrendingUp,
   Target,
   Percent,
-  ShieldCheck,
   Share2,
   Sparkles,
-  Info,
-  Layers,
+  ShieldCheck,
+  MapPin,
+  Award,
 } from 'lucide-react';
 
 interface RankAnalysisCardProps {
@@ -38,23 +38,23 @@ export function RankAnalysisCard({
   } = analysis;
 
   return (
-    <div className="w-full bg-gradient-to-br from-white via-indigo-50/20 to-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/10 border-2 border-indigo-200/80 transition-all">
+    <div className="w-full bg-slate-950 text-white rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-800 transition-all text-left">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-200/80">
-        <div className="flex items-center gap-2.5">
-          <div className="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/30">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-800">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/40">
             <TrendingUp className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-lg font-black text-slate-900">
-                {examConfig.name} Rank & Percentile Forecast
+              <h3 className="text-base sm:text-lg font-black text-white">
+                {examConfig.name} Forecast
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold border bg-indigo-50 text-indigo-700 border-indigo-200">
-                ● Shift Normalization Band: ±{volatilityBufferPercent}% Volatility
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-indigo-300 border border-slate-700">
+                ±{volatilityBufferPercent}% Shift Variance
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-400">
               {examConfig.counselingSourceLabel}
             </p>
           </div>
@@ -63,78 +63,59 @@ export function RankAnalysisCard({
         {/* Share Button */}
         <button
           onClick={onOpenShareModal}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 shadow-xs transition"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 border border-slate-700 text-slate-200 hover:text-indigo-400 hover:border-indigo-400 transition"
           title="Share Prediction Report on WhatsApp / Telegram"
         >
-          <Share2 className="h-4 w-4" />
-          <span>Share Analysis</span>
+          <Share2 className="h-3.5 w-3.5" />
+          <span>Share</span>
         </button>
       </div>
 
-      {/* Grid of Key Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-        {/* Metric 1: Estimated AIR */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-semibold mb-1">
-            <span>Predicted AIR</span>
-            <Target className="h-4 w-4 text-indigo-500" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400 tracking-tight">
+      {/* Main Focus: Big Predicted AIR + Range right below it */}
+      <div className="py-5 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span className="text-xs uppercase tracking-wider font-bold text-slate-400 block mb-1">
+            Predicted All India Rank (AIR)
+          </span>
+          <div className="text-4xl sm:text-6xl font-black text-indigo-400 tracking-tight leading-none">
             #{estimatedRank.toLocaleString('en-IN')}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">All India Rank Estimate</p>
-        </div>
-
-        {/* Metric 2: Likely Rank Range */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-semibold mb-1">
-            <span>Likely Rank Range</span>
-            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-              ±{volatilityBufferPercent}% Buffer
+          <div className="mt-2 text-sm sm:text-base font-semibold text-slate-200 flex items-center gap-2 flex-wrap">
+            <span>Estimated Shift Range:</span>
+            <span className="px-2.5 py-0.5 rounded-lg bg-slate-900 border border-slate-800 text-white font-bold">
+              {likelyRankRange.minRank.toLocaleString('en-IN')} – {likelyRankRange.maxRank.toLocaleString('en-IN')}
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-            {likelyRankRange.minRank.toLocaleString('en-IN')} – {likelyRankRange.maxRank.toLocaleString('en-IN')}
-          </div>
-          <p className="text-[11px] text-slate-400 mt-1">
-            Volatility band for exam cohort size
+          <p className="text-xs text-slate-400 mt-1">
+            ~{estimatedPercentile.toFixed(3)} percentile • Placed in top {((100 - estimatedPercentile)).toFixed(2)}% of {examConfig.candidateVolumeLabel}
           </p>
         </div>
 
-        {/* Metric 3: Estimated Percentile */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-xs">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-semibold mb-1">
-            <span>Estimated Percentile</span>
-            <Percent className="h-4 w-4 text-emerald-500" />
+        {/* Applied Student Profile Box */}
+        <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs space-y-2 md:max-w-xs w-full">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <Award className="h-3.5 w-3.5 text-indigo-400" />
+            <span>Applied Credentials</span>
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
-            {estimatedPercentile.toFixed(3)}%ile
+          <div className="flex flex-wrap gap-1.5">
+            <span className="px-2 py-1 rounded-md bg-slate-800 text-slate-300 font-semibold">
+              Category: <strong className="text-indigo-300">{category}</strong>
+            </span>
+            <span className="px-2 py-1 rounded-md bg-slate-800 text-slate-300 font-semibold">
+              Pool: <strong className="text-indigo-300">{gender}</strong>
+            </span>
+            <span className="px-2 py-1 rounded-md bg-slate-800 text-slate-300 font-semibold">
+              State: <strong className="text-indigo-300">{homeState}</strong>
+            </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">
-            Out of {examConfig.candidateVolumeLabel}
-          </p>
         </div>
-      </div>
-
-      {/* Applied Criteria Chips */}
-      <div className="flex flex-wrap items-center gap-2 mb-4 text-xs">
-        <span className="text-slate-500 font-medium">Applied Criteria:</span>
-        <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-300">
-          Category: <strong className="text-indigo-600 dark:text-indigo-400">{category}</strong>
-        </span>
-        <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-300">
-          Pool: <strong className="text-indigo-600 dark:text-indigo-400">{gender}</strong>
-        </span>
-        <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-300">
-          Home State: <strong className="text-indigo-600 dark:text-indigo-400">{homeState}</strong>
-        </span>
       </div>
 
       {/* Analytical Interpretation Summary Box */}
-      <div className="p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/80 flex items-start gap-3">
-        <Sparkles className="h-5 w-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-        <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          <strong className="text-indigo-950 dark:text-indigo-200 font-bold block mb-0.5">
+      <div className="p-4 rounded-2xl bg-slate-900/90 border border-indigo-900/40 flex items-start gap-3 text-left">
+        <Sparkles className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5" />
+        <div className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <strong className="text-white font-bold block mb-0.5">
             Analytical Insight & Strategic Takeaway:
           </strong>
           {summary}

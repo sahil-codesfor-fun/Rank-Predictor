@@ -368,6 +368,9 @@ export function StudentRegistrationModal({
                 I agree to save my details in the counseling database and receive official cutoffs, JoSAA/MCC updates, and personalized admission guidance on WhatsApp and Email. <span className="text-rose-500">*</span>
               </span>
             </label>
+            <p className="text-[10px] text-slate-400 mt-1 pl-6">
+              🛡️ <strong>Under-18 Notice:</strong> By continuing, you confirm you have parental / guardian consent. We respect student privacy, store details securely, and never spam or share your contact number.
+            </p>
           </div>
 
           {/* Validation Error Banner */}
