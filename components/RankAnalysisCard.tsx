@@ -32,39 +32,30 @@ export function RankAnalysisCard({
     estimatedRank,
     likelyRankRange,
     estimatedPercentile,
-    confidence,
     volatilityBufferPercent,
     summary,
     examConfig,
   } = analysis;
 
-  const isHighConfidence = confidence === 'High';
-
   return (
-    <div className="w-full bg-gradient-to-br from-white via-indigo-50/20 to-white dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/10 border-2 border-indigo-200/80 dark:border-indigo-800/80 transition-all">
+    <div className="w-full bg-gradient-to-br from-white via-indigo-50/20 to-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/10 border-2 border-indigo-200/80 transition-all">
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-200/80 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-200/80">
         <div className="flex items-center gap-2.5">
           <div className="h-10 w-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/30">
             <TrendingUp className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-lg font-black text-slate-900 dark:text-white">
+              <h3 className="text-lg font-black text-slate-900">
                 {examConfig.name} Rank & Percentile Forecast
               </h3>
-              <span
-                className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
-                  isHighConfidence
-                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border-emerald-300'
-                    : 'bg-amber-50 text-amber-700 dark:bg-amber-950/80 dark:text-amber-300 border-amber-300'
-                }`}
-              >
-                ● {confidence} Confidence
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold border bg-indigo-50 text-indigo-700 border-indigo-200">
+                ● Shift Normalization Band: ±{volatilityBufferPercent}% Volatility
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Evaluated with JoSAA/MCC 2027 Calibration Model & Empirical Buffer
+            <p className="text-xs text-slate-500">
+              {examConfig.counselingSourceLabel}
             </p>
           </div>
         </div>
@@ -72,7 +63,7 @@ export function RankAnalysisCard({
         {/* Share Button */}
         <button
           onClick={onOpenShareModal}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 shadow-xs transition"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 shadow-xs transition"
           title="Share Prediction Report on WhatsApp / Telegram"
         >
           <Share2 className="h-4 w-4" />

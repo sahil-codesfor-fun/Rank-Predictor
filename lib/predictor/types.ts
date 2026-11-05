@@ -24,7 +24,7 @@ export type CollegeType =
   | 'NLU';
 
 export type ChanceLevel = 'HIGH' | 'MODERATE' | 'AMBITIOUS' | 'LOW';
-export type ChanceLabel = 'Safe' | 'Target' | 'Dream' | 'Low';
+export type ChanceLabel = 'Reach' | 'Likely' | 'Safe' | 'Long shot';
 
 export interface ExamConfig {
   id: ExamType;
@@ -34,10 +34,11 @@ export interface ExamConfig {
   totalCandidates: number;
   candidateVolumeLabel: string;
   authorities: string[];
+  counselingSourceLabel: string;
   targetInstitutes: string;
   quotas: Quota[];
   pools: GenderPool[];
-  volatilityBufferPercent: number; // e.g. 8 for +/-8%, 12 for +/-12%
+  volatilityBufferPercent: number; // e.g. 18 for +/-18%, 22 for +/-22%
   defaultCategory: Category;
   examYear: number;
   description: string;
@@ -68,8 +69,9 @@ export interface RankAnalysisResult {
   };
   estimatedPercentile: number;
   estimatedMarks?: number;
-  confidence: 'High' | 'Moderate';
+  confidence?: 'High' | 'Moderate';
   volatilityBufferPercent: number;
+  varianceBandLabel: string;
   summary: string;
   examConfig: ExamConfig;
   calculatedAt: string;
@@ -96,6 +98,7 @@ export interface CollegeCutoffRecord {
   nirfRank: number;
   type: CollegeType;
   city: string;
+  counselingAuthority?: string;
 }
 
 export interface CollegePredictionItem {

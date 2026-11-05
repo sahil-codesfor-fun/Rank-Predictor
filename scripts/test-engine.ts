@@ -74,24 +74,33 @@ assert(homeStateEval !== null, 'Home-state candidate sees HS seat');
 assert(homeStateEval !== null && homeStateEval.isHomeStateApplied, 'HS multiplier 1.30x applied for eligible candidate');
 
 // 7. Test Admission Chance Formula
-// Ratio <= 0.70 => HIGH
-// 0.70 < Ratio <= 1.00 => MODERATE
-// 1.00 < Ratio <= 1.20 => AMBITIOUS
-// Ratio > 1.20 => LOW
+// Ratio <= 0.70 => HIGH / Safe
+// 0.70 < Ratio <= 1.00 => MODERATE / Likely
+// 1.00 < Ratio <= 1.20 => AMBITIOUS / Reach
+// Ratio > 1.20 => LOW / Long shot
 const safeRecord = { ...nitTrichyHS, closingRank: 10000, quota: 'AI' as const };
 const evalSafe = evaluateCollegeAdmissionChance(safeRecord, 5000, 'OPEN', 'Gender-Neutral', 'Tamil Nadu')!;
 assert(evalSafe.chance === 'HIGH' && evalSafe.chanceLabel === 'Safe', 'Ratio <= 0.70 yields Safe tier');
 
 const targetRecord = { ...nitTrichyHS, closingRank: 6000, quota: 'AI' as const };
 const evalTarget = evaluateCollegeAdmissionChance(targetRecord, 5500, 'OPEN', 'Gender-Neutral', 'Tamil Nadu')!;
-assert(evalTarget.chance === 'MODERATE' && evalTarget.chanceLabel === 'Target', '0.70 < Ratio <= 1.0 yields Target tier');
+assert(evalTarget.chance === 'MODERATE' && evalTarget.chanceLabel === 'Likely', '0.70 < Ratio <= 1.0 yields Likely tier');
 
 const dreamRecord = { ...nitTrichyHS, closingRank: 5000, quota: 'AI' as const };
 const evalDream = evaluateCollegeAdmissionChance(dreamRecord, 5500, 'OPEN', 'Gender-Neutral', 'Tamil Nadu')!;
-assert(evalDream.chance === 'AMBITIOUS' && evalDream.chanceLabel === 'Dream', '1.0 < Ratio <= 1.20 yields Dream tier');
+assert(evalDream.chance === 'AMBITIOUS' && evalDream.chanceLabel === 'Reach', '1.0 < Ratio <= 1.20 yields Reach tier');
 
 const lowRecord = { ...nitTrichyHS, closingRank: 3000, quota: 'AI' as const };
 const evalLow = evaluateCollegeAdmissionChance(lowRecord, 6000, 'OPEN', 'Gender-Neutral', 'Tamil Nadu')!;
-assert(evalLow.chance === 'LOW' && evalLow.chanceLabel === 'Low', 'Ratio > 1.20 yields Low tier');
+assert(evalLow.chance === 'LOW' && evalLow.chanceLabel === 'Long shot', 'Ratio > 1.20 yields Long shot tier');
+
+// 8. Test Delhi Domicile and JAC Delhi options
+const nitDelhiHS = INITIAL_COLLEGE_CUTOFFS.find((c) => c.id === 'jm-17')!; // NIT Delhi HS
+const dtuHS = INITIAL_COLLEGE_CUTOFFS.find((c) => c.id === 'jm-18')!; // DTU HS JAC Delhi
+const delhiEvalNIT = evaluateCollegeAdmissionChance(nitDelhiHS, 8000, 'OPEN', 'Gender-Neutral', 'Delhi');
+const delhiEvalDTU = evaluateCollegeAdmissionChance(dtuHS, 8000, 'OPEN', 'Gender-Neutral', 'Delhi');
+assert(delhiEvalNIT !== null, 'Delhi candidate sees NIT Delhi HS seats');
+assert(delhiEvalDTU !== null, 'Delhi candidate sees DTU HS seats');
+assert(Boolean(delhiEvalDTU?.record.counselingAuthority?.includes('JAC Delhi')), 'DTU tagged with JAC Delhi');
 
 console.log('🎉 ALL MATHEMATICAL ENGINE SPECIFICATIONS VERIFIED SUCCESSFULLY!');

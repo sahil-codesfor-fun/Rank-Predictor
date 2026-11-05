@@ -143,7 +143,7 @@ export function CollegeComparisonDrawer({
                     {selectedItems.map((item) => (
                       <td key={item.record.id} className="p-3">
                         <span className="font-extrabold text-indigo-600 dark:text-indigo-400">
-                          {item.chanceLabel} ({item.probability}% Chance)
+                          {item.chanceLabel}
                         </span>
                       </td>
                     ))}

@@ -23,13 +23,14 @@ export const EXAM_CONFIGS: Record<ExamType, ExamConfig> = {
     totalCandidates: 1420000,
     candidateVolumeLabel: '1.42M candidates',
     authorities: ['JoSAA', 'CSAB'],
-    targetInstitutes: '32 NITs, 26 IIITs, 40+ GFTIs & State Colleges',
+    counselingSourceLabel: 'Based on JoSAA & CSAB 2023–2025 closing ranks',
+    targetInstitutes: '32 NITs, 26 IIITs, DTU/NSUT (JAC Delhi) & 40+ GFTIs',
     quotas: ['HS', 'OS', 'AI'],
     pools: ['Gender-Neutral', 'Female-only'],
-    volatilityBufferPercent: 8,
+    volatilityBufferPercent: 18,
     defaultCategory: 'OPEN',
     examYear: 2027,
-    description: 'Premier engineering entrance exam for admissions into NITs, IIITs, and Central/State GFTIs.',
+    description: 'Premier engineering entrance exam for admissions into NITs, IIITs, DTU, NSUT, and Central/State GFTIs.',
   },
   'jee-advanced': {
     id: 'jee-advanced',
@@ -39,10 +40,11 @@ export const EXAM_CONFIGS: Record<ExamType, ExamConfig> = {
     totalCandidates: 185000,
     candidateVolumeLabel: '185K candidates',
     authorities: ['JoSAA'],
+    counselingSourceLabel: 'Based on JoSAA 2023–2025 closing ranks',
     targetInstitutes: '23 Indian Institutes of Technology (IITs)',
     quotas: ['AI'],
     pools: ['Gender-Neutral', 'Female-only'],
-    volatilityBufferPercent: 12,
+    volatilityBufferPercent: 22,
     defaultCategory: 'OPEN',
     examYear: 2027,
     description: 'Gateway to the elite 23 IITs and IISC/IISERs for top JEE Main qualifiers.',
@@ -55,10 +57,11 @@ export const EXAM_CONFIGS: Record<ExamType, ExamConfig> = {
     totalCandidates: 2380000,
     candidateVolumeLabel: '2.38M candidates',
     authorities: ['MCC', 'State Quota Counseling'],
+    counselingSourceLabel: 'Based on MCC AIQ & State Counseling 2023–2025 closing ranks',
     targetInstitutes: 'AIIMS, Central Universities, GMCs, Deemed Medical',
     quotas: ['AI', 'HS'],
     pools: ['Gender-Neutral'],
-    volatilityBufferPercent: 8,
+    volatilityBufferPercent: 18,
     defaultCategory: 'OPEN',
     examYear: 2027,
     description: 'Single national entrance test for MBBS, BDS, and AYUSH across India.',
@@ -71,10 +74,11 @@ export const EXAM_CONFIGS: Record<ExamType, ExamConfig> = {
     totalCandidates: 1490000,
     candidateVolumeLabel: '1.49M candidates',
     authorities: ['DU CSAS', 'BHU Portal', 'Central Universities SAMARTH'],
+    counselingSourceLabel: 'Based on DU CSAS & Central Universities 2023–2025 cutoffs',
     targetInstitutes: 'Delhi University, BHU, JNU, Jamia & Central Universities',
     quotas: ['AI'],
     pools: ['Gender-Neutral'],
-    volatilityBufferPercent: 12,
+    volatilityBufferPercent: 22,
     defaultCategory: 'OPEN',
     examYear: 2027,
     description: 'Common entrance assessment for undergraduate degree admissions in 250+ Universities.',
@@ -87,10 +91,11 @@ export const EXAM_CONFIGS: Record<ExamType, ExamConfig> = {
     totalCandidates: 76000,
     candidateVolumeLabel: '76K candidates',
     authorities: ['Consortium of NLUs'],
+    counselingSourceLabel: 'Based on Consortium of NLUs 2023–2025 closing ranks',
     targetInstitutes: '26+ National Law Universities (NLSIU, NALSAR, WBNUJS, etc.)',
     quotas: ['AI', 'HS'],
     pools: ['Gender-Neutral', 'Female-only'],
-    volatilityBufferPercent: 12,
+    volatilityBufferPercent: 22,
     defaultCategory: 'OPEN',
     examYear: 2027,
     description: 'Premier national entrance test for 5-Year Integrated B.A. LL.B & B.B.A. LL.B programs.',
@@ -104,21 +109,21 @@ export const CALIBRATION_DATA: Record<ExamType, CalibrationPoint[]> = {
     { marks: 300, rank: 1, percentile: 100.000 },
     { marks: 285, rank: 80, percentile: 99.994 },
     { marks: 270, rank: 350, percentile: 99.975 },
-    { marks: 250, rank: 1200, percentile: 99.915 },
-    { marks: 230, rank: 3200, percentile: 99.775 },
-    { marks: 210, rank: 6800, percentile: 99.521 },
-    { marks: 190, rank: 12500, percentile: 99.120 },
-    { marks: 170, rank: 21000, percentile: 98.521 },
-    { marks: 150, rank: 34000, percentile: 97.605 },
-    { marks: 130, rank: 55000, percentile: 96.126 },
-    { marks: 115, rank: 78000, percentile: 94.507 },
-    { marks: 100, rank: 110000, percentile: 92.253 },
-    { marks: 85, rank: 165000, percentile: 88.380 },
-    { marks: 70, rank: 250000, percentile: 82.394 },
-    { marks: 55, rank: 380000, percentile: 73.239 },
-    { marks: 40, rank: 580000, percentile: 59.155 },
-    { marks: 25, rank: 850000, percentile: 40.141 },
-    { marks: 10, rank: 1150000, percentile: 19.014 },
+    { marks: 250, rank: 1400, percentile: 99.901 },
+    { marks: 230, rank: 3600, percentile: 99.746 },
+    { marks: 210, rank: 8200, percentile: 99.422 },
+    { marks: 190, rank: 14500, percentile: 98.978 },
+    { marks: 170, rank: 24000, percentile: 98.310 },
+    { marks: 150, rank: 38000, percentile: 97.324 },
+    { marks: 130, rank: 60000, percentile: 95.775 },
+    { marks: 115, rank: 85000, percentile: 94.014 },
+    { marks: 100, rank: 120000, percentile: 91.549 },
+    { marks: 85, rank: 180000, percentile: 87.324 },
+    { marks: 70, rank: 270000, percentile: 80.986 },
+    { marks: 55, rank: 400000, percentile: 71.831 },
+    { marks: 40, rank: 600000, percentile: 57.746 },
+    { marks: 25, rank: 880000, percentile: 38.028 },
+    { marks: 10, rank: 1180000, percentile: 16.901 },
     { marks: 0, rank: 1420000, percentile: 0.000 },
   ],
   'jee-advanced': [
@@ -396,7 +401,6 @@ export function calculateRankAnalysis(input: PredictionInput): RankAnalysisResul
   let estimatedRank = 1;
   let estimatedPercentile = 100.0;
   let estimatedMarks = input.marks;
-  let confidence: 'High' | 'Moderate' = 'High';
 
   if (input.mode === 'marks') {
     const marks = input.marks ?? 0;
@@ -404,32 +408,26 @@ export function calculateRankAnalysis(input: PredictionInput): RankAnalysisResul
     estimatedRank = res.rank;
     estimatedPercentile = res.percentile;
     estimatedMarks = marks;
-
-    // High confidence in central 80% range, Moderate near extreme boundaries
-    const ratio = marks / config.maxMarks;
-    confidence = ratio > 0.12 && ratio < 0.94 ? 'High' : 'Moderate';
   } else if (input.mode === 'percentile') {
     const p = input.percentile ?? 100.0;
     const res = interpolateFromPercentile(input.exam, p);
     estimatedRank = res.rank;
     estimatedMarks = res.marks;
     estimatedPercentile = p;
-    confidence = p > 25 && p < 99.8 ? 'High' : 'Moderate';
   } else if (input.mode === 'rank') {
     const r = input.rank ?? 1;
     const res = interpolateFromRank(input.exam, r);
     estimatedRank = r;
     estimatedPercentile = res.percentile;
     estimatedMarks = res.marks;
-    confidence = 'High';
   }
 
-  // Calculate volatility buffer (±8% or ±12%)
+  // Calculate volatility buffer (±18% for JEE Main/NEET, ±22% for Adv/CUET/CLAT)
   const bufferFraction = bufferPercent / 100;
   const minRank = Math.max(1, Math.round(estimatedRank * (1 - bufferFraction)));
   const maxRank = Math.max(minRank, Math.round(estimatedRank * (1 + bufferFraction)));
 
-  // Generate analytical summary
+  // Generate domain-specific analytical summary
   const summary = generateAnalyticalSummary(
     config,
     estimatedRank,
@@ -445,8 +443,8 @@ export function calculateRankAnalysis(input: PredictionInput): RankAnalysisResul
     likelyRankRange: { minRank, maxRank },
     estimatedPercentile,
     estimatedMarks,
-    confidence,
     volatilityBufferPercent: bufferPercent,
+    varianceBandLabel: `Shift Normalization Band: ±${bufferPercent}% Volatility`,
     summary,
     examConfig: config,
     calculatedAt: new Date().toISOString(),
@@ -462,19 +460,83 @@ function generateAnalyticalSummary(
   marks: number | undefined,
   category: Category
 ): string {
-  const marksPart = marks !== undefined ? `with ~${marks}/${config.maxMarks} marks` : '';
+  const marksPart = marks !== undefined ? ` (~${marks}/${config.maxMarks} marks)` : '';
   const catPart = category !== 'OPEN' ? ` under ${category} category` : '';
+  const rangePart = `(Estimated Shift Range: ${minRank.toLocaleString('en-IN')} – ${maxRank.toLocaleString('en-IN')})`;
 
-  if (rank <= 1000) {
-    return `Exceptional Top Tier performance! Predicted AIR ${rank.toLocaleString('en-IN')} (Range: ${minRank.toLocaleString('en-IN')} – ${maxRank.toLocaleString('en-IN')}) at ~${percentile}%ile ${marksPart}${catPart}. Eligible for the top 5 flagship institutes and prime engineering/medical/law branches nationwide.`;
-  } else if (rank <= 8000) {
-    return `Outstanding competitive position! Estimated AIR ${rank.toLocaleString('en-IN')} (Range: ${minRank.toLocaleString('en-IN')} – ${maxRank.toLocaleString('en-IN')}) placed in the top ~${(100 - percentile).toFixed(2)}% of the cohort${catPart}. Strong shot at Tier-1 NITs, AIIMS, top NLUs, and core branches.`;
-  } else if (rank <= 35000) {
-    return `Solid competitive standing! Estimated AIR ${rank.toLocaleString('en-IN')} (Range: ${minRank.toLocaleString('en-IN')} – ${maxRank.toLocaleString('en-IN')}) placed at ${percentile}%ile${catPart}. High probability for reputable state GMCs, established NITs/IIITs, and prominent Central Universities.`;
-  } else if (rank <= 90000) {
-    return `Moderate competitive band! Predicted AIR ${rank.toLocaleString('en-IN')} (Range: ${minRank.toLocaleString('en-IN')} – ${maxRank.toLocaleString('en-IN')})${catPart}. Viable opportunities in specialized branches, Home State quotas, newer NITs/IIITs, and reputable GFTIs.`;
-  } else {
-    return `Estimated AIR ${rank.toLocaleString('en-IN')} (Range: ${minRank.toLocaleString('en-IN')} – ${maxRank.toLocaleString('en-IN')})${catPart}. Consider exploring state counseling rounds, private & deemed institutions, and strategic choice ordering.`;
+  switch (config.id) {
+    case 'jee-main': {
+      if (rank <= 2000) {
+        return `Exceptional Top Tier performance! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Prime contender for Computer Science & AI at top Tier-1 NITs (NIT Trichy, Surathkal, Warangal, Rourkela), IIIT Allahabad, and DTU/NSUT.`;
+      } else if (rank <= 12000) {
+        return `Strong competitive rank! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Strong shot at Top-10 NITs (Calicut, VNIT Nagpur, MNIT Jaipur, MNNIT Allahabad, NIT Delhi) across Tech, Circuital & Core branches, premier IIITs, and Delhi State Quota flagships (DTU/NSUT).`;
+      } else if (rank <= 35000) {
+        return `Solid competitive standing! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ${percentile}%ile${catPart}. Highly competitive for established NITs (Durgapur, Jamshedpur, Silchar, Kurukshetra), specialized IIITs, Home State seats at NIT Delhi / DTU / NSUT, and premier GFTIs (PEC Chandigarh, BIT Mesra).`;
+      } else if (rank <= 90000) {
+        return `Moderate competitive band! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Viable opportunities under Home State (HS) quotas, newer NITs (Goa, Puducherry, Uttarakhand, North-East), State Govt Engineering colleges, and CSAB Special Rounds.`;
+      } else {
+        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Explore state engineering counseling portals (JAC Delhi, REAP, HSTES, WBJEE/MHT-CET quota equivalents), CSAB Supernumerary/Spot rounds, and reputed private universities.`;
+      }
+    }
+
+    case 'jee-advanced': {
+      if (rank <= 500) {
+        return `Elite Top Tier rank! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Direct shot at Computer Science & Engineering at the original 5 IITs (IIT Bombay, Delhi, Madras, Kanpur, Kharagpur).`;
+      } else if (rank <= 3000) {
+        return `Stellar IIT rank! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Prime contender for Electrical, Data Science, and Circuital branches across Top-7 IITs (IIT Roorkee, Guwahati, BHU Varanasi, IIT Hyderabad).`;
+      } else if (rank <= 8000) {
+        return `Strong IIT position! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. High probability for Mechanical, Chemical, Aerospace, and CSE at 2nd generation IITs (IIT Indore, Gandhinagar, Ropar, Jodhpur, Patna).`;
+      } else if (rank <= 16000) {
+        return `Competitive IIT zone! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Strong opportunities in newer IITs (IIT Dharwad, Palakkad, Goa, Bhilai, Tirupati, Jammu) across core engineering streams.`;
+      } else {
+        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Consider JoSAA preparatory courses, 5-year integrated BS-MS programs, or prioritizing top Tier-1 NIT choices via JEE Main score.`;
+      }
+    }
+
+    case 'neet-ug': {
+      if (rank <= 800) {
+        return `Extraordinary NEET performance! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. High eligibility for AIIMS New Delhi, JIPMER Puducherry, MAMC Delhi, and VMMC Safdarjung via 15% All India Quota (AIQ).`;
+      } else if (rank <= 8000) {
+        return `Outstanding medical standing! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Strong shot at premier Central Medical Institutes and Top State GMCs (KGMU Lucknow, Seth GS Mumbai, Madras Medical College, GMC Chandigarh).`;
+      } else if (rank <= 25000) {
+        return `Solid NEET competitive rank! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Highly competitive for Government Medical Colleges (MBBS) under State 85% Domicile Quotas and AIQ Round 2/3.`;
+      } else if (rank <= 60000) {
+        return `Moderate competitive band! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Strong options for State GMC semi-peripheral seats, Top Government Dental Colleges (BDS), and Central Veterinary/AYUSH colleges.`;
+      } else {
+        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Target State Mop-Up counseling, Reputed Deemed Medical Universities, BDS, and BAMS/BHMS medical degree pathways.`;
+      }
+    }
+
+    case 'cuet-ug': {
+      if (rank <= 1000) {
+        return `Elite CUET performance! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Direct shot at DU North Campus flagship colleges (SRCC, St. Stephen's, Hindu College, Hansraj, Miranda House) for top B.Com (Hons), Economics, and English programs.`;
+      } else if (rank <= 10000) {
+        return `Outstanding CUET score! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. High probability for prestigious DU South Campus institutions (Sri Venkateswara, Gargi, ARSD, DCAC), BHU main campus, and JNU.`;
+      } else if (rank <= 35000) {
+        return `Solid standing for reputable Delhi University off-campus colleges, Central University of Hyderabad, Jamia Millia, and Allahabad University.`;
+      } else if (rank <= 85000) {
+        return `Viable opportunities across Central Universities SAMARTH portal, specialized professional courses, and State Central Affiliated Colleges.`;
+      } else {
+        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Explore University mop-up rounds, spot seat allotments, and private partner universities accepting CUET scorecards.`;
+      }
+    }
+
+    case 'clat-ug': {
+      if (rank <= 150) {
+        return `Elite National Law score! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. High eligibility for Tier-1 NLUs: NLSIU Bengaluru, NALSAR Hyderabad, and WBNUJS Kolkata for B.A. LL.B (Hons).`;
+      } else if (rank <= 800) {
+        return `Exceptional CLAT standing! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Strong shot at Tier-2 NLUs: NLU Jodhpur, GNLU Gandhinagar, MNLU Mumbai, and NLIU Bhopal.`;
+      } else if (rank <= 2500) {
+        return `Solid competitive standing for established National Law Universities: RMLNLU Lucknow, RGNUL Patiala, CNLU Patna, and NUALS Kochi.`;
+      } else if (rank <= 5000) {
+        return `Good opportunities across newer NLUs (DNLU Jabalpur, NLUJA Assam, DSNLU Visakhapatnam) and State Domicile reservation quotas.`;
+      } else {
+        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Consider State Government law colleges, private law universities (JGLS, Symbiosis Law) accepting CLAT scores, and institutional spot rounds.`;
+      }
+    }
+
+    default:
+      return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Explore applicable centralized and state counseling rounds.`;
   }
 }
 
@@ -536,22 +598,18 @@ export function evaluateCollegeAdmissionChance(
   if (ratio <= 0.70) {
     chance = 'HIGH';
     chanceLabel = 'Safe';
-    // 92-99% probability
     probability = Math.min(99, Math.round(92 + (0.70 - ratio) * 10));
   } else if (ratio <= 1.00) {
     chance = 'MODERATE';
-    chanceLabel = 'Target';
-    // 60-89% probability
+    chanceLabel = 'Likely';
     probability = Math.round(60 + ((1.00 - ratio) / 0.30) * 29);
   } else if (ratio <= 1.20) {
     chance = 'AMBITIOUS';
-    chanceLabel = 'Dream';
-    // 25-59% probability
+    chanceLabel = 'Reach';
     probability = Math.round(25 + ((1.20 - ratio) / 0.20) * 34);
   } else {
     chance = 'LOW';
-    chanceLabel = 'Low';
-    // 2-24% probability
+    chanceLabel = 'Long shot';
     const drop = Math.min(22, (ratio - 1.20) * 20);
     probability = Math.max(2, Math.round(24 - drop));
   }

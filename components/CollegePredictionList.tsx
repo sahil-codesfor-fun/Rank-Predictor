@@ -39,11 +39,11 @@ export function CollegePredictionList({
   const [selectedTier, setSelectedTier] = useState<ChanceLabel | 'ALL'>('ALL');
   const [selectedType, setSelectedType] = useState<CollegeType | 'ALL'>('ALL');
   const [selectedQuota, setSelectedQuota] = useState<Quota | 'ALL'>('ALL');
-  const [sortBy, setSortBy] = useState<'probability' | 'nirf' | 'package' | 'cutoff'>('probability');
+  const [sortBy, setSortBy] = useState<'quality' | 'nirf' | 'package' | 'cutoff' | 'cushion'>('quality');
 
-  // Count items by tier
+  // Count items by tier - ensures Reach + Likely + Safe + Long shot == ALL
   const tierCounts = useMemo(() => {
-    const counts = { ALL: items.length, Safe: 0, Target: 0, Dream: 0, Low: 0 };
+    const counts = { ALL: items.length, Reach: 0, Likely: 0, Safe: 0, 'Long shot': 0 };
     for (const item of items) {
       if (counts[item.chanceLabel] !== undefined) {
         counts[item.chanceLabel]++;
@@ -52,12 +52,25 @@ export function CollegePredictionList({
     return counts;
   }, [items]);
 
+  // Check if any college has JAC Delhi counseling
+  const hasJacDelhiColleges = useMemo(() => {
+    return items.some((i) => i.record.counselingAuthority?.includes('JAC Delhi'));
+  }, [items]);
+
   // Extract distinct college types
   const availableTypes = useMemo(() => {
     const set = new Set<CollegeType>();
     items.forEach((i) => set.add(i.record.type));
     return Array.from(set);
   }, [items]);
+
+  // Priority ranking for tiers: Reach (aiming high) -> Likely -> Safe -> Long shot
+  const tierRankMap: Record<ChanceLabel, number> = {
+    Reach: 0,
+    Likely: 1,
+    Safe: 2,
+    'Long shot': 3,
+  };
 
   // Filtered & sorted items
   const filteredItems = useMemo(() => {
@@ -69,7 +82,8 @@ export function CollegePredictionList({
           const matchesName = item.record.institute.toLowerCase().includes(q);
           const matchesBranch = item.record.branch.toLowerCase().includes(q);
           const matchesCity = item.record.city.toLowerCase().includes(q);
-          if (!matchesName && !matchesBranch && !matchesCity) return false;
+          const matchesAuthority = item.record.counselingAuthority?.toLowerCase().includes(q);
+          if (!matchesName && !matchesBranch && !matchesCity && !matchesAuthority) return false;
         }
 
         // Tier filter
@@ -90,14 +104,22 @@ export function CollegePredictionList({
         return true;
       })
       .sort((a, b) => {
-        if (sortBy === 'probability') {
-          return b.probability - a.probability;
+        // Default sort: College Quality (Tier Reach -> Likely -> Safe, then NIRF rank top first)
+        if (sortBy === 'quality') {
+          if (selectedTier === 'ALL') {
+            const tierDiff = tierRankMap[a.chanceLabel] - tierRankMap[b.chanceLabel];
+            if (tierDiff !== 0) return tierDiff;
+          }
+          return a.record.nirfRank - b.record.nirfRank;
         }
         if (sortBy === 'nirf') {
           return a.record.nirfRank - b.record.nirfRank;
         }
         if (sortBy === 'cutoff') {
           return a.effectiveClosingRank - b.effectiveClosingRank;
+        }
+        if (sortBy === 'cushion') {
+          return b.bufferDelta - a.bufferDelta;
         }
         if (sortBy === 'package') {
           const parseP = (str: string) => parseFloat(str.replace(/[^0-9.]/g, '')) || 0;
@@ -109,64 +131,85 @@ export function CollegePredictionList({
 
   return (
     <div className="w-full space-y-6">
+      {/* Delhi Domicile Information Banner */}
+      {hasJacDelhiColleges && (
+        <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+          <Building className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+          <div>
+            <strong>Delhi Aspirants Note:</strong> NIT Delhi seats are allocated via <strong>JoSAA / CSAB</strong>, whereas DTU, NSUT, IIIT-D & IGDTUW admissions are conducted via <strong>JAC Delhi</strong> (85% Delhi Domicile Quota). Look for the counseling badge on each card.
+          </div>
+        </div>
+      )}
+
       {/* Tier Category Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-2 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-2 bg-slate-100 rounded-2xl border border-slate-200">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => setSelectedTier('ALL')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               selectedTier === 'ALL'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                ? 'bg-white text-indigo-600 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             All Eligible ({tierCounts.ALL})
+          </button>
+          <button
+            onClick={() => setSelectedTier('Reach')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              selectedTier === 'Reach'
+                ? 'bg-amber-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-amber-700'
+            }`}
+          >
+            Reach ({tierCounts.Reach})
+          </button>
+          <button
+            onClick={() => setSelectedTier('Likely')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              selectedTier === 'Likely'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-blue-700'
+            }`}
+          >
+            Likely ({tierCounts.Likely})
           </button>
           <button
             onClick={() => setSelectedTier('Safe')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
               selectedTier === 'Safe'
                 ? 'bg-emerald-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-emerald-700'
+                : 'text-slate-600 hover:text-emerald-700'
             }`}
           >
-            Safe Tier ({tierCounts.Safe})
+            Safe ({tierCounts.Safe})
           </button>
           <button
-            onClick={() => setSelectedTier('Target')}
+            onClick={() => setSelectedTier('Long shot')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-              selectedTier === 'Target'
-                ? 'bg-blue-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-blue-700'
+              selectedTier === 'Long shot'
+                ? 'bg-slate-700 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Target Tier ({tierCounts.Target})
-          </button>
-          <button
-            onClick={() => setSelectedTier('Dream')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-              selectedTier === 'Dream'
-                ? 'bg-amber-600 text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-amber-700'
-            }`}
-          >
-            Dream Tier ({tierCounts.Dream})
+            Long shot ({tierCounts['Long shot']})
           </button>
         </div>
 
         {/* Sort selector */}
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
           <ArrowUpDown className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Sort:</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none"
+            className="px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
           >
-            <option value="probability">Highest Probability</option>
+            <option value="quality">College Quality (Reach → Likely → Safe, NIRF)</option>
             <option value="nirf">NIRF Ranking (Top First)</option>
             <option value="package">Average Package (High to Low)</option>
-            <option value="cutoff">Effective Cutoff Rank</option>
+            <option value="cutoff">Closing Rank (Most Competitive First)</option>
+            <option value="cushion">Safe First (Largest Rank Cushion)</option>
           </select>
         </div>
       </div>
