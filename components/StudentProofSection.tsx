@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Star, Quote, Award, Building, HeartHandshake } from 'lucide-react';
 

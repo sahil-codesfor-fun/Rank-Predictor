@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Save to server database
-    const saved = saveStudentLead({
+    const saved = await saveStudentLead({
       fullName: fullName.trim(),
       email: email.trim().toLowerCase(),
       phone: cleanPhone,
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET() {
   try {
-    const students = getAllStudents();
+    const students = await getAllStudents();
     return NextResponse.json({
       success: true,
       total: students.length,

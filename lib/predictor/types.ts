@@ -127,3 +127,24 @@ export interface PreferenceItem {
   addedAt: number;
 }
 
+export interface StudentLead {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  academicStatus: 'Class 12th Appearing' | 'Class 12th Passed / Dropper' | 'Class 11th';
+  targetYear: '2025' | '2026' | '2027';
+  city: string;
+  state: string;
+  schoolOrCoaching: string;
+  exam: string;
+  mode: string;
+  scoreOrRank: number;
+  category: string;
+  gender: string;
+  homeState: string;
+  predictedRank?: number;
+  source?: string;
+  createdAt: string;
+}
+

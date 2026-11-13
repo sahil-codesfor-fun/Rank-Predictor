@@ -15,7 +15,7 @@ import {
   Calendar,
   Award,
 } from 'lucide-react';
-import { StudentLead } from '@/lib/db/students';
+import type { StudentLead } from '@/lib/predictor/types';
 import { toast } from 'sonner';
 
 export default function AdminLeadsPage() {
