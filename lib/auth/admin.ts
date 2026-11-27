@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { NextRequest } from 'next/server';
+import { verifyAdminInDatabase } from '@/lib/db/mysql';
 
 export const COOKIE_NAME = 'rp_admin_token';
 
@@ -10,18 +11,10 @@ interface RateLimitEntry {
 }
 const rateLimits = new Map<string, RateLimitEntry>();
 
-function getAdminUsername(): string {
-  return process.env.ADMIN_USERNAME ? process.env.ADMIN_USERNAME.trim() : '';
-}
-
-function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD ? process.env.ADMIN_PASSWORD.trim() : '';
-}
-
 function getAdminSecret(): string {
   return (
     (process.env.ADMIN_SECRET && process.env.ADMIN_SECRET.trim()) ||
-    getAdminPassword() ||
+    (process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.trim()) ||
     ''
   );
 }
@@ -75,24 +68,19 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-export function verifyCredentials(user: string, pass: string): boolean {
-  const expectedUser = getAdminUsername();
-  const expectedPass = getAdminPassword();
-
-  // If credentials are not configured in .env, deny access for security
-  if (!expectedUser || !expectedPass) {
-    console.error('Security alert: ADMIN_USERNAME or ADMIN_PASSWORD is not configured in .env.');
-    return false;
-  }
-
+/**
+ * Verify admin credentials directly from MySQL database table `rank_predictor_admins`.
+ * Returns true if valid, false otherwise.
+ */
+export async function verifyCredentials(user: string, pass: string): Promise<boolean> {
   if (!user || !pass) return false;
-  return safeEqual(user.trim(), expectedUser) && safeEqual(pass, expectedPass);
+  return verifyAdminInDatabase(user, pass);
 }
 
 export function generateToken(username: string): string {
   const secret = getAdminSecret();
   if (!secret) {
-    throw new Error('ADMIN_SECRET or ADMIN_PASSWORD must be defined in .env to generate authentication tokens.');
+    throw new Error('ADMIN_SECRET must be defined in .env to generate authentication tokens.');
   }
 
   const payload = {

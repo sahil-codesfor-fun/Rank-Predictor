@@ -31,6 +31,10 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
+# local data storage (everything is stored in MySQL database)
+/data/
+data/
+
 # vercel
 .vercel
 

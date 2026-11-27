@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const isValid = verifyCredentials(username, password);
+    const isValid = await verifyCredentials(username, password);
 
     if (!isValid) {
       recordFailedAttempt(ip);
