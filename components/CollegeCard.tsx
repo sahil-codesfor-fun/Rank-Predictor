@@ -7,39 +7,19 @@ import {
 } from '@/lib/predictor/types';
 import { getWhyThisCollege, getCutoffTrend } from '@/lib/predictor/engine';
 import {
-  Building2,
+  Check,
+  Target,
   Award,
-  Wallet,
-  Briefcase,
-  CheckSquare,
-  Square,
-  MapPin,
+  ArrowUpRight,
+  Plus,
+  BookmarkCheck,
   TrendingDown,
   TrendingUp,
   Minus,
-  HelpCircle,
-  Plus,
-  BookmarkCheck,
-  ChevronDown,
-  ChevronUp,
-  Info,
 } from 'lucide-react';
 
-export interface CollegeGroupData {
-  institute: string;
-  nirfRank: number;
-  city: string;
-  state: string;
-  type: string;
-  tuitionFee: string;
-  avgPackage: string;
-  counselingAuthority?: string;
-  items: CollegePredictionItem[];
-  primaryChanceLabel: ChanceLabel;
-}
-
 interface CollegeCardProps {
-  group: CollegeGroupData;
+  item: CollegePredictionItem;
   candidateRank: number;
   selectedCompareList: CollegePredictionItem[];
   onToggleCompare: (item: CollegePredictionItem) => void;
@@ -98,259 +78,304 @@ function Sparkline({
 }
 
 export function CollegeCard({
-  group,
+  item,
   candidateRank,
   selectedCompareList,
   onToggleCompare,
   preferenceList,
   onTogglePreference,
 }: CollegeCardProps) {
-  const [showAllBranches, setShowAllBranches] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
-  // Distinct color palettes with meaningful tiers:
-  // Green for Safe, Amber for Likely/Target, Purple/Red for Reach/Dream, Slate for Long shot
-  const tierBadges: Record<ChanceLabel, { badge: string; dot: string }> = {
-    Safe: {
-      badge: 'bg-emerald-50 text-emerald-800 border-emerald-300 font-extrabold',
-      dot: 'bg-emerald-500',
-    },
-    Likely: {
-      badge: 'bg-amber-50 text-amber-800 border-amber-300 font-extrabold',
-      dot: 'bg-amber-500',
-    },
-    Reach: {
-      badge: 'bg-purple-50 text-purple-800 border-purple-300 font-extrabold',
-      dot: 'bg-purple-500',
-    },
-    'Long shot': {
-      badge: 'bg-slate-100 text-slate-700 border-slate-300 font-extrabold',
-      dot: 'bg-slate-500',
-    },
+  const { record, effectiveClosingRank, chanceLabel, bufferDelta } = item;
+  const isCompareSelected = selectedCompareList?.some((c) => c?.record?.id === record.id) ?? false;
+  const isInPrefList = preferenceList?.includes(record.id) ?? false;
+
+  // Safe opening rank fallback
+  const openingRank = record.openingRank || Math.round(effectiveClosingRank * 0.35);
+
+  // Buffer calculation & visual progress percentage
+  const isAhead = bufferDelta >= 0;
+  const aheadRankCount = isAhead ? bufferDelta : Math.abs(bufferDelta);
+  const bufferText = isAhead
+    ? `+${aheadRankCount.toLocaleString('en-IN')} buffer`
+    : `-${aheadRankCount.toLocaleString('en-IN')} buffer`;
+
+  // Dynamic progress fill percentage (matches visual reference)
+  const bufferPercent = Math.min(
+    100,
+    Math.max(
+      15,
+      isAhead
+        ? Math.min(96, Math.round(55 + (aheadRankCount / (effectiveClosingRank || 1)) * 40))
+        : Math.max(20, Math.round(45 - (aheadRankCount / (candidateRank || 1)) * 30))
+    )
+  );
+
+  // Quota & Gender labels
+  const quotaLabel =
+    record.quota === 'HS'
+      ? 'Home State'
+      : record.quota === 'AI'
+      ? 'All India'
+      : 'Other State';
+
+  const genderLabel =
+    record.gender === 'Female-only'
+      ? 'Female-only'
+      : 'GN (Gender-Neutral)';
+
+  // Why this college & trend
+  const whyReason = getWhyThisCollege(record, chanceLabel);
+  const trend = getCutoffTrend(record);
+  const rawPoints = [
+    record.closingRank2023,
+    record.closingRank2024,
+    record.closingRank2025 ?? effectiveClosingRank,
+  ];
+  const trendPoints = rawPoints.filter(
+    (n): n is number => typeof n === 'number' && !isNaN(n) && n > 0
+  );
+
+  // Tier Badge & Color Styling
+  const renderTierBadge = () => {
+    switch (chanceLabel) {
+      case 'Safe':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <Check className="h-3 w-3 stroke-[3]" />
+            <span>Safe</span>
+          </span>
+        );
+      case 'Likely':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">
+            <Target className="h-3 w-3 stroke-[2.5]" />
+            <span>Target</span>
+          </span>
+        );
+      case 'Reach':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-purple-50 text-purple-700 border border-purple-200">
+            <Award className="h-3 w-3 stroke-[2.5]" />
+            <span>Dream</span>
+          </span>
+        );
+      default:
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200">
+            <span>Low Chance</span>
+          </span>
+        );
+    }
   };
 
-  const displayedBranches = showAllBranches ? group.items : group.items.slice(0, 3);
-  const hiddenBranchesCount = group.items.length - displayedBranches.length;
+  const barColor =
+    chanceLabel === 'Safe'
+      ? 'bg-emerald-500'
+      : chanceLabel === 'Likely'
+      ? 'bg-amber-500'
+      : chanceLabel === 'Reach'
+      ? 'bg-purple-500'
+      : 'bg-slate-400';
 
-  // Curated one-line "Why this college?"
-  const whyCollegeText = getWhyThisCollege(group.items[0].record, group.primaryChanceLabel);
+  const bufferTextColor =
+    chanceLabel === 'Safe'
+      ? 'text-emerald-600'
+      : chanceLabel === 'Likely'
+      ? 'text-amber-600'
+      : chanceLabel === 'Reach'
+      ? 'text-purple-600'
+      : 'text-slate-600';
 
   return (
-    <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all text-left">
-      {/* College Header */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
-        <div className="space-y-1">
+    <div className="bg-white rounded-2xl sm:rounded-3xl p-5 border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col justify-between h-full group text-left">
+      <div>
+        {/* Top Header Row: College Type, Tier Badge, and Compare Checkbox */}
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
-              {group.type}
+            <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200/70 uppercase tracking-wide">
+              {record.type}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600">
-              <Award className="h-3.5 w-3.5" />
-              NIRF #{group.nirfRank}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
-              <MapPin className="h-3.5 w-3.5 text-slate-400" />
-              {group.city}, {group.state}
-            </span>
-            {group.counselingAuthority && (
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                {group.counselingAuthority}
-              </span>
-            )}
+            {renderTierBadge()}
           </div>
 
-          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-            {group.institute}
-          </h3>
+          {/* Top Right Compare Checkbox matching reference image */}
+          <button
+            type="button"
+            onClick={() => onToggleCompare(item)}
+            className={`h-5 w-5 rounded-md border flex items-center justify-center transition-all ${
+              isCompareSelected
+                ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
+                : 'border-slate-300 hover:border-slate-400 bg-white text-transparent'
+            }`}
+            title={isCompareSelected ? 'Selected for comparison' : 'Click to compare up to 4 colleges'}
+            aria-label={`Compare ${record.institute}`}
+          >
+            <Check className="h-3.5 w-3.5 stroke-[3]" />
+          </button>
+        </div>
 
-          {/* One-line "Why this college?" */}
-          <div className="flex items-start gap-1.5 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 mt-2">
-            <Info className="h-3.5 w-3.5 text-indigo-600 shrink-0 mt-0.5" />
-            <span>
-              <strong className="text-slate-800">Why this college:</strong> {whyCollegeText}
+        {/* Institute Title */}
+        <h3 className="font-extrabold text-slate-900 text-base sm:text-lg leading-snug line-clamp-2 mt-3 group-hover:text-indigo-600 transition">
+          {record.institute}
+        </h3>
+
+        {/* Branch / Course Name */}
+        <p className="text-xs sm:text-[13px] text-slate-500 font-medium line-clamp-2 mt-1 min-h-[34px]">
+          {record.branch}
+        </p>
+
+        {/* Metadata Pills Row (Quota, Gender, NIRF) */}
+        <div className="flex items-center gap-1.5 flex-wrap mt-3">
+          <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">
+            {quotaLabel}
+          </span>
+          <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">
+            {genderLabel}
+          </span>
+          {record.nirfRank > 0 ? (
+            <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 text-[11px] font-bold">
+              NIRF #{record.nirfRank}
             </span>
+          ) : (
+            <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">
+              {record.city}
+            </span>
+          )}
+        </div>
+
+        {/* Rank vs Cutoff Buffer & Smooth Progress Bar */}
+        <div className="mt-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-slate-500 font-medium">Your rank vs cutoff</span>
+            <span className={`font-bold text-xs sm:text-sm ${bufferTextColor}`}>
+              {bufferText}
+            </span>
+          </div>
+
+          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+              style={{ width: `${bufferPercent}%` }}
+            />
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1">
+            <span>Open: ~{openingRank.toLocaleString('en-IN')}</span>
+            <span>Close: ~{effectiveClosingRank.toLocaleString('en-IN')}</span>
           </div>
         </div>
 
-        {/* Overview Stats: Avg Package & Tuition */}
-        <div className="flex sm:flex-col items-end justify-between sm:justify-start gap-1 sm:text-right shrink-0 pt-2 sm:pt-0">
+        {/* Bottom Stat Container with 3 Columns */}
+        <div className="mt-4 bg-slate-50 rounded-2xl p-2.5 sm:p-3 border border-slate-100 grid grid-cols-3 gap-2 text-center">
           <div>
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Avg Package</span>
-            <span className="text-sm sm:text-base font-black text-emerald-600">
-              {group.avgPackage}
+            <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Your Rank</span>
+            <span className="text-sm sm:text-base font-black text-slate-900">
+              {candidateRank.toLocaleString('en-IN')}
             </span>
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 block">Tuition Fee</span>
-            <span className="text-xs font-semibold text-slate-600">
-              {group.tuitionFee}
+            <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Closing</span>
+            <span className="text-sm sm:text-base font-black text-slate-900">
+              {effectiveClosingRank.toLocaleString('en-IN')}
+            </span>
+          </div>
+          <div>
+            <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Category</span>
+            <span className="text-sm sm:text-base font-black text-slate-900">
+              {record.category}
             </span>
           </div>
         </div>
-      </div>
 
-      {/* Eligible Branches Inside this College */}
-      <div className="mt-4 space-y-3">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-          Eligible Branches for Your Rank ({group.items.length})
-        </div>
+        {/* Expandable Details Container */}
+        {isExpanded && (
+          <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5 text-xs text-slate-600 animate-in fade-in duration-200">
+            {/* Why this college */}
+            <div className="p-2.5 rounded-xl bg-indigo-50/60 border border-indigo-100 text-indigo-950">
+              <strong className="block text-[11px] font-bold text-indigo-700 uppercase mb-0.5">
+                Why this college?
+              </strong>
+              <span>{whyReason}</span>
+            </div>
 
-        <div className="divide-y divide-slate-100">
-          {displayedBranches.map((item) => {
-            const { record, effectiveClosingRank, chanceLabel, bufferDelta } = item;
-            const isCompareSelected = selectedCompareList.some((c) => c.record.id === record.id);
-            const isInPrefList = preferenceList.includes(record.id);
-            const trend = getCutoffTrend(record);
-            const trendPoints = [
-              record.closingRank2023 || effectiveClosingRank,
-              record.closingRank2024 || effectiveClosingRank,
-              record.closingRank2025 || effectiveClosingRank,
-            ];
-
-            const isHomeState = record.quota === 'HS';
-            const quotaLabel = isHomeState ? 'Home State seat (HS)' : 'Other State seat (OS)';
-            const quotaTooltip = isHomeState
-              ? 'Home State quota: ~50% seats reserved for students who completed Class 12 in this state.'
-              : 'Other State quota: Open to students from all other states across India.';
-
-            const aheadRankCount = bufferDelta >= 0 ? bufferDelta : Math.abs(bufferDelta);
-            const rankStatusSentence =
-              bufferDelta >= 0
-                ? `You’re ${aheadRankCount.toLocaleString('en-IN')} ranks ahead of last year’s cutoff`
-                : `You’re ${aheadRankCount.toLocaleString('en-IN')} ranks behind last year’s cutoff`;
-
-            const currentTier = tierBadges[chanceLabel] || tierBadges.Safe;
-
-            return (
-              <div
-                key={record.id}
-                className="py-3.5 first:pt-1 last:pb-1 flex flex-col md:flex-row md:items-center justify-between gap-3"
-              >
-                {/* Left Branch Info */}
-                <div className="space-y-1.5 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${currentTier.badge}`}
-                    >
-                      <span className={`h-1.5 w-1.5 rounded-full ${currentTier.dot}`} />
-                      {chanceLabel}
-                    </span>
-
-                    <h4 className="text-sm font-bold text-slate-900">
-                      {record.branch}
-                    </h4>
-
-                    {/* Quota with plain English title */}
-                    <span
-                      title={quotaTooltip}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 cursor-help"
-                    >
-                      {quotaLabel}
-                      <HelpCircle className="h-3 w-3 text-slate-400" />
-                    </span>
-                  </div>
-
-                  {/* Plain English Cutoff & Safety Explanation */}
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
-                    <span className="font-semibold text-slate-800">
-                      Last year this branch closed at rank{' '}
-                      <strong className="text-slate-900">{effectiveClosingRank.toLocaleString('en-IN')}</strong>
-                    </span>
-                    <span className="hidden sm:inline text-slate-300">•</span>
-                    <span className={`font-semibold ${bufferDelta >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
-                      {rankStatusSentence}
-                    </span>
-                  </div>
-
-                  {/* Cutoff Trend with Sparkline */}
-                  <div className="flex items-center gap-2 text-xs pt-0.5">
-                    <span className="text-[11px] text-slate-400">Cutoff Trend (23/24/25):</span>
-                    <Sparkline points={trendPoints} direction={trend.direction} />
-                    <span
-                      className={`text-[10px] font-bold px-1.5 py-0.5 rounded border inline-flex items-center gap-1 ${trend.badgeClass}`}
-                    >
-                      {trend.direction === 'tougher' ? (
-                        <TrendingUp className="h-3 w-3" />
-                      ) : trend.direction === 'easier' ? (
-                        <TrendingDown className="h-3 w-3" />
-                      ) : (
-                        <Minus className="h-3 w-3" />
-                      )}
-                      {trend.label}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right Branch Actions: Add to preferences & Compare */}
-                <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
-                  {/* Compare button */}
-                  <button
-                    type="button"
-                    onClick={() => onToggleCompare(item)}
-                    className={`flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-all ${
-                      isCompareSelected
-                        ? 'bg-indigo-600 text-white border-indigo-600'
-                        : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-400'
-                    }`}
-                    title="Select to compare up to 4 branches"
-                  >
-                    {isCompareSelected ? (
-                      <CheckSquare className="h-3.5 w-3.5" />
-                    ) : (
-                      <Square className="h-3.5 w-3.5" />
-                    )}
-                    <span className="text-[11px]">Compare</span>
-                  </button>
-
-                  {/* Add to preference list */}
-                  <button
-                    type="button"
-                    onClick={() => onTogglePreference(item)}
-                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                      isInPrefList
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
-                        : 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200'
-                    }`}
-                  >
-                    {isInPrefList ? (
-                      <>
-                        <BookmarkCheck className="h-3.5 w-3.5 text-emerald-600" />
-                        <span>Saved</span>
-                      </>
-                    ) : (
-                      <>
-                        <Plus className="h-3.5 w-3.5 text-indigo-600" />
-                        <span>Add Choice</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+            {/* Salary & Annual fee */}
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <span className="text-[10px] uppercase font-bold text-slate-400 block">Avg Salary</span>
+                <span className="text-sm font-black text-emerald-600">{record.avgPackage}</span>
               </div>
-            );
-          })}
-        </div>
+              <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
+                <span className="text-[10px] uppercase font-bold text-slate-400 block">Annual Fee</span>
+                <span className="text-xs font-bold text-slate-700">{record.tuitionFee}</span>
+              </div>
+            </div>
 
-        {/* Show More Branches Toggle if college has > 3 eligible branches */}
-        {group.items.length > 3 && (
-          <div className="pt-2 text-center">
-            <button
-              type="button"
-              onClick={() => setShowAllBranches(!showAllBranches)}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 border border-indigo-100 transition"
-            >
-              {showAllBranches ? (
-                <>
-                  <ChevronUp className="h-3.5 w-3.5" />
-                  <span>Show fewer branches</span>
-                </>
-              ) : (
-                <>
-                  <ChevronDown className="h-3.5 w-3.5" />
-                  <span>Show {hiddenBranchesCount} more branch{hiddenBranchesCount > 1 ? 'es' : ''} at {group.institute}</span>
-                </>
+            {/* Past 3-year cutoff trend */}
+            <div className="p-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-slate-500">Past Trend:</span>
+              <div className="flex items-center gap-1.5">
+                <Sparkline points={trendPoints} direction={trend.direction} />
+                <span
+                  className={`text-[10px] font-bold px-1.5 py-0.5 rounded border inline-flex items-center gap-1 ${trend.badgeClass}`}
+                >
+                  {trend.direction === 'tougher' ? (
+                    <TrendingUp className="h-3 w-3" />
+                  ) : trend.direction === 'easier' ? (
+                    <TrendingDown className="h-3 w-3" />
+                  ) : (
+                    <Minus className="h-3 w-3" />
+                  )}
+                  {trend.label}
+                </span>
+              </div>
+            </div>
+
+            {/* Location & Authority */}
+            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+              <span>📍 {record.city}, {record.state}</span>
+              {record.counselingAuthority && (
+                <span className="font-semibold text-slate-500">🏛️ {record.counselingAuthority}</span>
               )}
-            </button>
+            </div>
           </div>
         )}
+      </div>
+
+      {/* Card Footer: More details ↗ & Add Choice Button */}
+      <div className="pt-3.5 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-800 transition"
+        >
+          <span>{isExpanded ? 'Less details' : 'More details'}</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onTogglePreference(item)}
+          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+            isInPrefList
+              ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
+              : 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200'
+          }`}
+          title="Save to your Counselling Preferences in navbar"
+        >
+          {isInPrefList ? (
+            <>
+              <BookmarkCheck className="h-3.5 w-3.5 text-emerald-600" />
+              <span>Saved</span>
+            </>
+          ) : (
+            <>
+              <Plus className="h-3.5 w-3.5 text-indigo-600" />
+              <span>Add Choice</span>
+            </>
+          )}
+        </button>
       </div>
     </div>
   );

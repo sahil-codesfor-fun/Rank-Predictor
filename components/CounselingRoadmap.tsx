@@ -9,7 +9,6 @@ import {
   TrendingUp,
   Award,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 
 export function CounselingRoadmap() {

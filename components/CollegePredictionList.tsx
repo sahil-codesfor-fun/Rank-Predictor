@@ -7,18 +7,16 @@ import {
   CollegeType,
   Quota,
 } from '@/lib/predictor/types';
-import { CollegeCard, CollegeGroupData } from './CollegeCard';
+import { CollegeCard } from './CollegeCard';
 import {
   Search,
   Filter,
   SlidersHorizontal,
   Building,
   GraduationCap,
-  Sparkles,
   ArrowUpDown,
   X,
   ChevronDown,
-  ShieldAlert,
 } from 'lucide-react';
 
 interface CollegePredictionListProps {
@@ -44,13 +42,13 @@ export function CollegePredictionList({
   const [selectedQuota, setSelectedQuota] = useState<Quota | 'ALL'>('ALL');
   const [sortBy, setSortBy] = useState<'quality' | 'nirf' | 'package' | 'cutoff' | 'cushion'>('quality');
 
-  // Show top 3 colleges initially per tier, expandable
-  const [visibleCount, setVisibleCount] = useState(3);
+  // Show top 6 cards initially (2 rows of 3), expandable
+  const [visibleCount, setVisibleCount] = useState(6);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Reset pagination when tier or search query changes
   useEffect(() => {
-    setVisibleCount(3);
+    setVisibleCount(6);
   }, [selectedTier, searchQuery, selectedType, selectedQuota, sortBy]);
 
   // Count items by tier - ensures Reach + Likely + Safe + Long shot == ALL
@@ -140,34 +138,8 @@ export function CollegePredictionList({
       });
   }, [items, searchQuery, selectedTier, selectedType, selectedQuota, sortBy]);
 
-  // Group by College, with branches inside so the page doesn't show 18 separate cards
-  const collegeGroups = useMemo(() => {
-    const map = new Map<string, CollegeGroupData>();
-
-    for (const item of filteredItems) {
-      const key = item.record.institute;
-      if (!map.has(key)) {
-        map.set(key, {
-          institute: item.record.institute,
-          nirfRank: item.record.nirfRank,
-          city: item.record.city,
-          state: item.record.state,
-          type: item.record.type,
-          tuitionFee: item.record.tuitionFee,
-          avgPackage: item.record.avgPackage,
-          counselingAuthority: item.record.counselingAuthority,
-          items: [],
-          primaryChanceLabel: item.chanceLabel,
-        });
-      }
-      map.get(key)!.items.push(item);
-    }
-
-    return Array.from(map.values());
-  }, [filteredItems]);
-
-  const displayedGroups = collegeGroups.slice(0, visibleCount);
-  const remainingGroupsCount = collegeGroups.length - displayedGroups.length;
+  const displayedItems = filteredItems.slice(0, visibleCount);
+  const remainingCount = filteredItems.length - displayedItems.length;
 
   const activeFiltersCount =
     (selectedTier !== 'ALL' ? 1 : 0) +
@@ -187,76 +159,86 @@ export function CollegePredictionList({
         </div>
       )}
 
-      {/* Tier Category Tabs - Single horizontally scrollable row that never wraps */}
-      <div className="flex items-center justify-between gap-3 p-1.5 sm:p-2 bg-slate-100 rounded-2xl border border-slate-200">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth flex-nowrap w-full sm:w-auto py-0.5">
-          <button
-            onClick={() => setSelectedTier('ALL')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
-              selectedTier === 'ALL'
-                ? 'bg-white text-indigo-600 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            All Eligible ({tierCounts.ALL})
-          </button>
-          <button
-            onClick={() => setSelectedTier('Reach')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
-              selectedTier === 'Reach'
-                ? 'bg-purple-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-purple-700'
-            }`}
-          >
-            Reach / Dream ({tierCounts.Reach})
-          </button>
-          <button
-            onClick={() => setSelectedTier('Likely')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
-              selectedTier === 'Likely'
-                ? 'bg-amber-500 text-white shadow-xs'
-                : 'text-slate-600 hover:text-amber-700'
-            }`}
-          >
-            Likely / Target ({tierCounts.Likely})
-          </button>
-          <button
-            onClick={() => setSelectedTier('Safe')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
-              selectedTier === 'Safe'
-                ? 'bg-emerald-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-emerald-700'
-            }`}
-          >
-            Safe ({tierCounts.Safe})
-          </button>
-          <button
-            onClick={() => setSelectedTier('Long shot')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
-              selectedTier === 'Long shot'
-                ? 'bg-slate-700 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Long shot ({tierCounts['Long shot']})
-          </button>
+      {/* Tier Category Tabs */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-3 p-1.5 sm:p-2 bg-slate-100 rounded-2xl border border-slate-200">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth flex-nowrap w-full sm:w-auto py-0.5">
+            <button
+              onClick={() => setSelectedTier('ALL')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
+                selectedTier === 'ALL'
+                  ? 'bg-white text-indigo-600 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              All Colleges ({tierCounts.ALL})
+            </button>
+            <button
+              onClick={() => setSelectedTier('Safe')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
+                selectedTier === 'Safe'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-emerald-700'
+              }`}
+            >
+              Safe ({tierCounts.Safe})
+            </button>
+            <button
+              onClick={() => setSelectedTier('Likely')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
+                selectedTier === 'Likely'
+                  ? 'bg-amber-500 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-amber-700'
+              }`}
+            >
+              Target ({tierCounts.Likely})
+            </button>
+            <button
+              onClick={() => setSelectedTier('Reach')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
+                selectedTier === 'Reach'
+                  ? 'bg-purple-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-purple-700'
+              }`}
+            >
+              Dream ({tierCounts.Reach})
+            </button>
+            <button
+              onClick={() => setSelectedTier('Long shot')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all ${
+                selectedTier === 'Long shot'
+                  ? 'bg-slate-700 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Low Chance ({tierCounts['Long shot']})
+            </button>
+          </div>
+
+          {/* Desktop Sort selector */}
+          <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-600 shrink-0">
+            <ArrowUpDown className="h-3.5 w-3.5" />
+            <span>Sort:</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            >
+              <option value="quality">Best Colleges First (NIRF)</option>
+              <option value="package">Highest Average Salary</option>
+              <option value="cushion">Safest Options First (Highest Buffer)</option>
+              <option value="cutoff">Highest Cutoff First</option>
+            </select>
+          </div>
         </div>
 
-        {/* Desktop Sort selector */}
-        <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-600 shrink-0">
-          <ArrowUpDown className="h-3.5 w-3.5" />
-          <span>Sort:</span>
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500"
-          >
-            <option value="quality">College Quality (Aspirational &amp; NIRF)</option>
-            <option value="nirf">NIRF Ranking (Top First)</option>
-            <option value="package">Average Package (High to Low)</option>
-            <option value="cutoff">Closing Rank (Most Competitive First)</option>
-            <option value="cushion">Safe First (Largest Rank Cushion)</option>
-          </select>
+        {/* Friendly explanation note for school students */}
+        <div className="flex items-center gap-3 px-2 text-[11px] text-slate-500">
+          <span>🟢 <strong>Safe</strong>: Very high chance</span>
+          <span>•</span>
+          <span>🟡 <strong>Target</strong>: Realistic goal</span>
+          <span>•</span>
+          <span>🟣 <strong>Dream</strong>: Ambitious / aim high</span>
         </div>
       </div>
 
@@ -269,7 +251,7 @@ export function CollegePredictionList({
           <Filter className="h-3.5 w-3.5 text-indigo-600" />
           <span>Filters &amp; Search</span>
           {activeFiltersCount > 0 && (
-            <span className="h-5 w-5 rounded-full bg-indigo-600 text-white text-[10px] font-black inline-flex items-center justify-center">
+            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-indigo-600 text-white">
               {activeFiltersCount}
             </span>
           )}
@@ -278,56 +260,64 @@ export function CollegePredictionList({
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as any)}
-          className="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-bold focus:outline-none"
+          className="py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 shadow-xs"
         >
-          <option value="quality">Quality Sort</option>
-          <option value="nirf">NIRF Top First</option>
-          <option value="package">Highest Avg CTC</option>
-          <option value="cushion">Safe First</option>
+          <option value="quality">Best (NIRF)</option>
+          <option value="package">Highest Salary</option>
+          <option value="cushion">Safest Buffer</option>
+          <option value="cutoff">Cutoff</option>
         </select>
       </div>
 
-      {/* Desktop Filter and Search Bar */}
-      <div className="hidden sm:grid sm:grid-cols-12 gap-3">
-        {/* Search Input */}
-        <div className="sm:col-span-6 relative">
+      {/* Desktop Filter Controls Bar */}
+      <div className="hidden sm:grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {/* Search */}
+        <div className="relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by college name, branch, or city..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
 
-        {/* College Type Dropdown */}
-        <div className="sm:col-span-3">
+        {/* College Type Filter */}
+        <div>
           <select
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value as any)}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
             <option value="ALL">All College Types</option>
-            {availableTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
+            {availableTypes.map((t) => (
+              <option key={t} value={t}>
+                {t}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Quota Dropdown */}
-        <div className="sm:col-span-3">
+        {/* Quota Filter */}
+        <div>
           <select
             value={selectedQuota}
             onChange={(e) => setSelectedQuota(e.target.value as any)}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"
           >
-            <option value="ALL">All Quotas (HS / OS / AI)</option>
-            <option value="HS">Home State Quota (HS)</option>
-            <option value="OS">Other State Quota (OS)</option>
-            <option value="AI">All India Quota (AI)</option>
+            <option value="ALL">All Seat Types (Home &amp; All-India)</option>
+            <option value="HS">Home State Seats Only</option>
+            <option value="OS">Outside Home State Seats</option>
+            <option value="AI">All-India Open Seats</option>
           </select>
         </div>
       </div>
@@ -335,7 +325,7 @@ export function CollegePredictionList({
       {/* Results Count Banner */}
       <div className="flex items-center justify-between text-xs text-slate-500">
         <span>
-          Showing <strong>{displayedGroups.length}</strong> of <strong>{collegeGroups.length}</strong> eligible colleges ({filteredItems.length} branch options)
+          Showing <strong>{displayedItems.length}</strong> of <strong>{filteredItems.length}</strong> eligible colleges
         </span>
         {activeFiltersCount > 0 && (
           <button
@@ -352,51 +342,54 @@ export function CollegePredictionList({
         )}
       </div>
 
-      {/* College Cards List - Light cards grouped by college */}
-      {collegeGroups.length === 0 ? (
+      {/* College Cards Grid Layout matching student-focused design */}
+      {filteredItems.length === 0 ? (
         <div className="bg-white rounded-3xl p-10 border border-slate-200 text-center space-y-3">
           <GraduationCap className="h-10 w-10 text-slate-300 mx-auto" />
           <h4 className="text-base font-bold text-slate-800">
             No matching colleges found
           </h4>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Try adjusting your search criteria, switching between tiers (Reach, Likely, Safe), or clearing active filters.
+            Try adjusting your search criteria, switching between tiers (Safe, Target, Dream), or clearing active filters.
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
-          {displayedGroups.map((group) => (
-            <CollegeCard
-              key={group.institute}
-              group={group}
-              candidateRank={candidateRank}
-              selectedCompareList={selectedCompareList}
-              onToggleCompare={onToggleCompare}
-              preferenceList={preferenceList}
-              onTogglePreference={onTogglePreference}
-            />
-          ))}
+        <div>
+          {/* 3-Column Responsive Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {displayedItems.map((item) => (
+              <CollegeCard
+                key={item.record.id}
+                item={item}
+                candidateRank={candidateRank}
+                selectedCompareList={selectedCompareList}
+                onToggleCompare={onToggleCompare}
+                preferenceList={preferenceList}
+                onTogglePreference={onTogglePreference}
+              />
+            ))}
+          </div>
 
           {/* Show More Colleges Pagination Button */}
-          {remainingGroupsCount > 0 ? (
-            <div className="pt-4 text-center">
+          {remainingCount > 0 ? (
+            <div className="pt-6 text-center">
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + 5)}
+                onClick={() => setVisibleCount((prev) => prev + 6)}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-600/20 active:scale-95 transition"
               >
-                <span>Show all {collegeGroups.length} colleges ({remainingGroupsCount} more)</span>
+                <span>Show all {filteredItems.length} colleges ({remainingCount} more)</span>
                 <ChevronDown className="h-4 w-4" />
               </button>
             </div>
-          ) : collegeGroups.length > 3 ? (
-            <div className="pt-4 text-center">
+          ) : filteredItems.length > 6 ? (
+            <div className="pt-6 text-center">
               <button
                 type="button"
-                onClick={() => setVisibleCount(3)}
+                onClick={() => setVisibleCount(6)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition"
               >
-                <span>Show fewer colleges (top 3)</span>
+                <span>Show fewer (top 6)</span>
               </button>
             </div>
           ) : null}
@@ -446,9 +439,9 @@ export function CollegePredictionList({
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900"
               >
                 <option value="ALL">All College Types</option>
-                {availableTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
+                {availableTypes.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
                   </option>
                 ))}
               </select>
@@ -462,21 +455,19 @@ export function CollegePredictionList({
                 onChange={(e) => setSelectedQuota(e.target.value as any)}
                 className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900"
               >
-                <option value="ALL">All Quotas (HS / OS / AI)</option>
-                <option value="HS">Home State Quota (HS)</option>
-                <option value="OS">Other State Quota (OS)</option>
-                <option value="AI">All India Quota (AI)</option>
+                <option value="ALL">All Seat Types (Home &amp; All-India)</option>
+                <option value="HS">Home State Seats Only</option>
+                <option value="OS">Outside Home State Seats</option>
+                <option value="AI">All-India Open Seats</option>
               </select>
             </div>
 
-            <div className="pt-2">
-              <button
-                onClick={() => setIsMobileFilterOpen(false)}
-                className="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-xs"
-              >
-                Apply Filters ({filteredItems.length} matches)
-              </button>
-            </div>
+            <button
+              onClick={() => setIsMobileFilterOpen(false)}
+              className="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-xs"
+            >
+              Apply Filters ({filteredItems.length} Colleges)
+            </button>
           </div>
         </div>
       )}

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck, ExternalLink, Award, Sparkles, Users } from 'lucide-react';
+import { ShieldCheck, ExternalLink, Award } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -111,28 +111,31 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Tools & Admin */}
+          {/* Col 4: Counselling Resources (Purely Student Facing) */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
-              Tools &amp; Admin
+              Counselling Resources
             </h4>
             <ul className="space-y-2 text-xs text-slate-600">
               <li>
-                <Link href="/admin/leads" className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 hover:text-indigo-800 transition">
-                  <Users className="h-3.5 w-3.5" />
-                  <span>Student Leads Database</span>
-                </Link>
+                <span className="text-slate-600 hover:text-slate-900 transition">
+                  JoSAA Choice Filling Simulator
+                </span>
               </li>
               <li>
-                <Link href="/admin/import-cutoffs" className="hover:text-indigo-600 transition">
-                  Bulk CSV Cutoff Importer
-                </Link>
+                <span className="text-slate-600 hover:text-slate-900 transition">
+                  Home State vs Other State Quotas
+                </span>
               </li>
               <li>
-                <span className="text-slate-400">JoSAA Choice Filling Simulator</span>
+                <span className="text-slate-600 hover:text-slate-900 transition">
+                  Category &amp; Domicile Multipliers
+                </span>
               </li>
               <li>
-                <span className="text-slate-400">Home State vs Other State Quotas</span>
+                <span className="text-slate-600 hover:text-slate-900 transition">
+                  Cutoff Calibration Methodology
+                </span>
               </li>
             </ul>
           </div>

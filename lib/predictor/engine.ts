@@ -467,76 +467,76 @@ function generateAnalyticalSummary(
   switch (config.id) {
     case 'jee-main': {
       if (rank <= 2000) {
-        return `Exceptional Top Tier performance! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Prime contender for Computer Science & AI at top Tier-1 NITs (NIT Trichy, Surathkal, Warangal, Rourkela), IIIT Allahabad, and DTU/NSUT.`;
+        return `Top tier performance! You have a very strong chance of getting Computer Science (CSE) at India's top NITs (NIT Trichy, Surathkal, Warangal) and DTU / NSUT.`;
       } else if (rank <= 12000) {
-        return `Strong competitive rank! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Strong shot at Top-10 NITs (Calicut, VNIT Nagpur, MNIT Jaipur, MNNIT Allahabad, NIT Delhi) across Tech, Circuital & Core branches, premier IIITs, and Delhi State Quota flagships (DTU/NSUT).`;
+        return `Great score! You have a solid shot at CSE, IT, and Electronics at top-10 NITs (Jaipur, Calicut, Nagpur, Allahabad) and premier IIITs.`;
       } else if (rank <= 35000) {
-        return `Solid competitive standing! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ${percentile}%ile${catPart}. Highly competitive for established NITs (Durgapur, Jamshedpur, Silchar, Kurukshetra), specialized IIITs, Home State seats at NIT Delhi / DTU / NSUT, and premier GFTIs (PEC Chandigarh, BIT Mesra).`;
+        return `Good rank! You can comfortably get core & tech branches at established NITs (Kurukshetra, Jamshedpur, Silchar) and top colleges in your Home State.`;
       } else if (rank <= 90000) {
-        return `Moderate competitive band! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Viable opportunities under Home State (HS) quotas, newer NITs (Goa, Puducherry, Uttarakhand, North-East), State Govt Engineering colleges, and CSAB Special Rounds.`;
+        return `Realistic chances for Home State seats at your state NIT, newer NITs (Goa, Uttarakhand), and top state government engineering colleges.`;
       } else {
-        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Explore state engineering counseling portals (JAC Delhi, REAP, HSTES, WBJEE/MHT-CET quota equivalents), CSAB Supernumerary/Spot rounds, and reputed private universities.`;
+        return `Explore state engineering counseling (e.g. JAC Delhi, REAP, HSTES), CSAB spot rounds, and reputed private universities.`;
       }
     }
 
     case 'jee-advanced': {
       if (rank <= 500) {
-        return `Elite Top Tier rank! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Direct shot at Computer Science & Engineering at the original 5 IITs (IIT Bombay, Delhi, Madras, Kanpur, Kharagpur).`;
+        return `Superb rank! You have a direct shot at Computer Science (CSE) at the original 5 IITs (Bombay, Delhi, Madras, Kanpur, Kharagpur).`;
       } else if (rank <= 3000) {
-        return `Stellar IIT rank! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Prime contender for Electrical, Data Science, and Circuital branches across Top-7 IITs (IIT Roorkee, Guwahati, BHU Varanasi, IIT Hyderabad).`;
+        return `Excellent performance! Strong contender for Electrical and Tech branches across top IITs (Roorkee, Guwahati, BHU Varanasi, Hyderabad).`;
       } else if (rank <= 8000) {
-        return `Strong IIT position! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. High probability for Mechanical, Chemical, Aerospace, and CSE at 2nd generation IITs (IIT Indore, Gandhinagar, Ropar, Jodhpur, Patna).`;
+        return `Solid rank! High chances for core branches at top IITs, and CSE/Circuital branches at 2nd-gen IITs (Indore, Gandhinagar, Ropar, Jodhpur).`;
       } else if (rank <= 16000) {
-        return `Competitive IIT zone! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Strong opportunities in newer IITs (IIT Dharwad, Palakkad, Goa, Bhilai, Tirupati, Jammu) across core engineering streams.`;
+        return `Good qualifying standing! Realistic opportunities across newer IITs (Dharwad, Palakkad, Bhilai, Jammu) and 5-year integrated programs.`;
       } else {
-        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Consider JoSAA preparatory courses, 5-year integrated BS-MS programs, or prioritizing top Tier-1 NIT choices via JEE Main score.`;
+        return `Consider JoSAA preparatory courses, 5-year dual degrees, or prioritizing top NIT branches via your JEE Main score.`;
       }
     }
 
     case 'neet-ug': {
       if (rank <= 800) {
-        return `Extraordinary NEET performance! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. High eligibility for AIIMS New Delhi, JIPMER Puducherry, MAMC Delhi, and VMMC Safdarjung via 15% All India Quota (AIQ).`;
+        return `Outstanding performance! Eligible for apex medical institutes like AIIMS New Delhi, JIPMER, MAMC Delhi, and VMMC Safdarjung.`;
       } else if (rank <= 8000) {
-        return `Outstanding medical standing! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Strong shot at premier Central Medical Institutes and Top State GMCs (KGMU Lucknow, Seth GS Mumbai, Madras Medical College, GMC Chandigarh).`;
+        return `Excellent medical score! Very high chance for Government MBBS seats in premier state medical colleges (KGMU Lucknow, Seth GS Mumbai).`;
       } else if (rank <= 25000) {
-        return `Solid NEET competitive rank! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Highly competitive for Government Medical Colleges (MBBS) under State 85% Domicile Quotas and AIQ Round 2/3.`;
+        return `Great score! Strong chances of getting a Government MBBS seat under your state's 85% Home State Quota.`;
       } else if (rank <= 60000) {
-        return `Moderate competitive band! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Strong options for State GMC semi-peripheral seats, Top Government Dental Colleges (BDS), and Central Veterinary/AYUSH colleges.`;
+        return `Viable options for newer Government Medical Colleges, top Government Dental (BDS) colleges, and state mop-up rounds.`;
       } else {
-        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Target State Mop-Up counseling, Reputed Deemed Medical Universities, BDS, and BAMS/BHMS medical degree pathways.`;
+        return `Target state counseling mop-up rounds, Government Dental (BDS/BAMS) courses, and reputed deemed medical universities.`;
       }
     }
 
     case 'cuet-ug': {
       if (rank <= 1000) {
-        return `Elite CUET performance! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Direct shot at DU North Campus flagship colleges (SRCC, St. Stephen's, Hindu College, Hansraj, Miranda House) for top B.Com (Hons), Economics, and English programs.`;
+        return `Top tier CUET score! Direct shot at prestigious DU North Campus colleges like SRCC, St. Stephen's, Hindu, and Hansraj.`;
       } else if (rank <= 10000) {
-        return `Outstanding CUET score! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. High probability for prestigious DU South Campus institutions (Sri Venkateswara, Gargi, ARSD, DCAC), BHU main campus, and JNU.`;
+        return `High score! Strong probability for top DU South Campus colleges (Sri Venkateswara, Gargi, ARSD) and BHU Main Campus.`;
       } else if (rank <= 35000) {
-        return `Solid standing for reputable Delhi University off-campus colleges, Central University of Hyderabad, Jamia Millia, and Allahabad University.`;
+        return `Solid standing for established Delhi University off-campus colleges and Central University campuses.`;
       } else if (rank <= 85000) {
-        return `Viable opportunities across Central Universities SAMARTH portal, specialized professional courses, and State Central Affiliated Colleges.`;
+        return `Realistic opportunities across Central Universities SAMARTH portal and specialized professional undergraduate courses.`;
       } else {
-        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Explore University mop-up rounds, spot seat allotments, and private partner universities accepting CUET scorecards.`;
+        return `Explore university mop-up rounds, spot seat allotments, and private partner universities accepting CUET scorecards.`;
       }
     }
 
     case 'clat-ug': {
       if (rank <= 150) {
-        return `Elite National Law score! Predicted AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. High eligibility for Tier-1 NLUs: NLSIU Bengaluru, NALSAR Hyderabad, and WBNUJS Kolkata for B.A. LL.B (Hons).`;
+        return `Top tier law score! High eligibility for the top 3 NLUs in India: NLSIU Bengaluru, NALSAR Hyderabad, and WBNUJS Kolkata.`;
       } else if (rank <= 800) {
-        return `Exceptional CLAT standing! Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart} at ~${percentile}%ile${marksPart}${catPart}. Strong shot at Tier-2 NLUs: NLU Jodhpur, GNLU Gandhinagar, MNLU Mumbai, and NLIU Bhopal.`;
+        return `Excellent score! You have a very strong chance at top National Law Universities like NALSAR Hyderabad, NLU Jodhpur, GNLU Gandhinagar, and MNLU Mumbai.`;
       } else if (rank <= 2500) {
-        return `Solid competitive standing for established National Law Universities: RMLNLU Lucknow, RGNUL Patiala, CNLU Patna, and NUALS Kochi.`;
+        return `Solid rank! Strong chances for established National Law Universities like RMLNLU Lucknow, RGNUL Patiala, and CNLU Patna.`;
       } else if (rank <= 5000) {
-        return `Good opportunities across newer NLUs (DNLU Jabalpur, NLUJA Assam, DSNLU Visakhapatnam) and State Domicile reservation quotas.`;
+        return `Good opportunities across newer NLUs (DNLU Jabalpur, NLUJA Assam) and through State Domicile reservation.`;
       } else {
-        return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Consider State Government law colleges, private law universities (JGLS, Symbiosis Law) accepting CLAT scores, and institutional spot rounds.`;
+        return `Explore state government law colleges, private universities (JGLS, Symbiosis Law) accepting CLAT, and institutional spot rounds.`;
       }
     }
 
     default:
-      return `Estimated AIR #${rank.toLocaleString('en-IN')} ${rangePart}${catPart}. Explore applicable centralized and state counseling rounds.`;
+      return `Estimated AIR #${rank.toLocaleString('en-IN')}. Explore applicable centralized and state counseling rounds.`;
   }
 }
 
@@ -665,45 +665,45 @@ export function predictColleges(
  */
 export function getWhyThisCollege(record: CollegeCutoffRecord, chanceLabel: ChanceLabel): string {
   if (record.whyThisCollege) {
-    return `${record.whyThisCollege} (${chanceLabel === 'Safe' ? 'Safe option for your rank' : chanceLabel === 'Likely' ? 'Solid target for your rank' : chanceLabel === 'Reach' ? 'Competitive dream reach' : 'Long-shot option'})`;
+    return record.whyThisCollege;
   }
 
   const name = record.institute;
   let reason = '';
   if (name.includes('Tiruchirappalli')) {
-    reason = 'India’s #1 ranked NIT with exceptional placement records and prime campus culture.';
+    reason = 'India’s #1 ranked NIT with outstanding placements and campus life.';
   } else if (name.includes('Surathkal')) {
-    reason = 'Premier coastal NIT renowned for top CSE/circuital faculty and beachside campus.';
+    reason = 'Top-3 NIT in India with excellent tech placements and strong alumni.';
   } else if (name.includes('DTU')) {
-    reason = 'Delhi’s iconic tech institution with massive tech recruiter presence and great coding culture.';
+    reason = 'Top Delhi engineering college with great tech hiring and coding culture.';
   } else if (name.includes('NSUT')) {
-    reason = 'Elite Delhi technological university boasting top domestic & international software packages.';
+    reason = 'Premier Delhi tech university with top software and electronics placements.';
   } else if (name.includes('NIT Delhi')) {
-    reason = 'Rapidly growing national capital institute with direct access to NCR tech hubs.';
+    reason = 'Fast-growing Delhi NIT with direct access to NCR tech companies.';
   } else if (name.includes('IIIT')) {
-    reason = 'Specialized premier tech institute built for high-growth software and AI engineering careers.';
+    reason = 'Specialized tech college focused on Computer Science, AI, and IT jobs.';
   } else if (name.includes('IIT')) {
-    reason = 'Elite national flagship institution offering world-renowned faculty and alumni network.';
+    reason = 'India’s premier institute with top professors and global opportunities.';
   } else if (name.includes('AIIMS')) {
-    reason = 'Apex medical college in India with unmatched clinical exposure and zero tuition.';
+    reason = 'India’s #1 medical college with the highest clinical patient exposure.';
   } else if (name.includes('SRCC') || name.includes('Stephen')) {
-    reason = 'Top-tier DU North Campus college with unmatched peer group and marquee corporate hiring.';
+    reason = 'Top Delhi University North Campus college with great brand reputation.';
   } else if (record.type === 'NLU') {
-    reason = 'Premier National Law University with top corporate law firm recruitment.';
+    reason = 'Top National Law University with great corporate law placements.';
   } else {
-    reason = `Reputable ${record.type} with established engineering curriculum and alumni network.`;
+    reason = `Reputed ${record.type} college with good academics and placement records.`;
   }
 
   const status =
     chanceLabel === 'Safe'
-      ? 'Safe choice for your rank'
+      ? 'Safe choice for your score'
       : chanceLabel === 'Likely'
-      ? 'Strong target for your rank'
+      ? 'Realistic target for your score'
       : chanceLabel === 'Reach'
-      ? 'Competitive reach'
+      ? 'Aim-high dream choice'
       : 'Backup option';
 
-  return `${reason} • ${status}`;
+  return `${reason} (${status})`;
 }
 
 /**

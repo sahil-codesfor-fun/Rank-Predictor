@@ -13,7 +13,6 @@ import {
   ArrowRight,
   ShieldCheck,
   AlertCircle,
-  Sparkles,
   CheckCircle2,
 } from 'lucide-react';
 import { INDIAN_STATES } from '@/lib/predictor/states';
@@ -164,7 +163,7 @@ export function StudentRegistrationModal({
         console.error(e);
       }
 
-      toast.success(`Welcome, ${payload.fullName}! Your predicted colleges and rank are now unlocked.`);
+      toast.success('Your eligible colleges and rank prediction are now unlocked!');
       onRegistrationSuccess(studentData);
     } catch (err: any) {
       setValidationError(err.message || 'An error occurred while saving your details.');
@@ -189,7 +188,7 @@ export function StudentRegistrationModal({
         <div className="text-left space-y-2 pb-5 border-b border-slate-100">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
             <Lock className="h-3.5 w-3.5 text-indigo-600" />
-            <span>Mandatory Student Sign-Up to Unlock Results</span>
+            <span>Enter Details to Unlock Your College Report</span>
           </div>
 
           <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">

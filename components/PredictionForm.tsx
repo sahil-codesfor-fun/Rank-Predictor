@@ -11,7 +11,8 @@ import {
 import { EXAM_CONFIGS, validateInput } from '@/lib/predictor/engine';
 import { INDIAN_STATES } from '@/lib/predictor/states';
 import {
-  Sparkles,
+  Target,
+  ArrowRight,
   Calculator,
   RotateCcw,
   AlertCircle,
@@ -203,21 +204,21 @@ export function PredictionForm({
                 : 'bg-purple-50 text-purple-700 hover:bg-purple-100'
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <Target className="h-3.5 w-3.5" />
             <span>Class 11 Mode (Target Rank)</span>
           </button>
         </div>
 
         {isClass11Mode && (
           <span className="text-[11px] font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg border border-purple-200">
-            🎯 2-Year Target Planning Active
+            2-Year Target Planning Active
           </span>
         )}
       </div>
 
       {isClass11Mode && (
         <div className="mb-5 p-3.5 rounded-2xl bg-purple-50/80 border border-purple-200 text-xs text-purple-900 leading-relaxed flex items-start gap-2.5 text-left">
-          <Sparkles className="h-4 w-4 text-purple-600 shrink-0 mt-0.5" />
+          <Target className="h-4 w-4 text-purple-600 shrink-0 mt-0.5" />
           <div>
             <strong>Class 11 Student Mode:</strong> You have time on your side! Enter the <strong>Target All India Rank (AIR)</strong> you are aiming for. We will show you which flagship colleges you unlock, plus the benchmark marks and percentile needed to achieve it.
           </div>
@@ -510,7 +511,7 @@ export function PredictionForm({
             type="submit"
             className="w-full sm:flex-1 py-3.5 px-6 rounded-xl font-black text-sm text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 group active:scale-[0.99]"
           >
-            <Sparkles className="h-4 w-4 text-amber-300 group-hover:rotate-12 transition-transform" />
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             <span>Predict My Rank &amp; Eligible Colleges</span>
           </button>
 

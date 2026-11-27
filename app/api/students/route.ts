@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { saveStudentLead, getAllStudents } from '@/lib/db/students';
+import { isAuthenticatedAdmin } from '@/lib/auth/admin';
 
 export async function POST(req: NextRequest) {
   try {
@@ -115,7 +116,15 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Strict zero-loophole authorization: only authenticated admin can retrieve student records
+  if (!isAuthenticatedAdmin(req)) {
+    return NextResponse.json(
+      { error: 'Unauthorized. Admin authentication required to view student records.' },
+      { status: 401 }
+    );
+  }
+
   try {
     const students = await getAllStudents();
     return NextResponse.json({

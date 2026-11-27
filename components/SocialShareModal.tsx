@@ -9,7 +9,6 @@ import {
   Check,
   Send,
   MessageSquare,
-  Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
 

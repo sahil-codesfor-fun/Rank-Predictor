@@ -74,3 +74,4 @@ export async function ensureRankPredictorTable(): Promise<boolean> {
     return false;
   }
 }
+

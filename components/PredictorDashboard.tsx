@@ -29,7 +29,7 @@ import {
   StudentRegistrationModal,
   StudentRegistrationData,
 } from './StudentRegistrationModal';
-import { UserCheck, ShieldCheck, User } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface PredictorDashboardProps {
@@ -81,12 +81,46 @@ export function PredictorDashboard({
     } catch (err) {
       console.error(err);
     }
+
+    const handleCustomEvent = (e: Event) => {
+      const custom = e as CustomEvent<PreferenceItem[]>;
+      if (custom.detail && Array.isArray(custom.detail)) {
+        setPreferenceItems(custom.detail);
+      } else {
+        try {
+          const stored = localStorage.getItem('counseling_preferences_v1');
+          if (stored) setPreferenceItems(JSON.parse(stored));
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    };
+
+    const handleStorageEvent = () => {
+      try {
+        const stored = localStorage.getItem('counseling_preferences_v1');
+        if (stored) setPreferenceItems(JSON.parse(stored));
+      } catch (e) {}
+    };
+
+    window.addEventListener('storage', handleStorageEvent);
+    window.addEventListener('counseling_preferences_updated', handleCustomEvent);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageEvent);
+      window.removeEventListener('counseling_preferences_updated', handleCustomEvent);
+    };
   }, []);
 
   const savePreferences = (items: PreferenceItem[]) => {
     setPreferenceItems(items);
     try {
       localStorage.setItem('counseling_preferences_v1', JSON.stringify(items));
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(
+          new CustomEvent('counseling_preferences_updated', { detail: items })
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -216,17 +250,6 @@ export function PredictorDashboard({
     }
   };
 
-  const handleSignOut = () => {
-    try {
-      localStorage.removeItem('registered_student_v1');
-    } catch (e) {
-      console.error(e);
-    }
-    setRegisteredStudent(null);
-    handleReset();
-    toast.info('Signed out. You will be prompted to sign up upon next prediction.');
-  };
-
   const currentConfig = EXAM_CONFIGS[selectedExam];
 
   return (
@@ -236,22 +259,8 @@ export function PredictorDashboard({
 
       {/* Main Predictor Engine Anchor */}
       <div id="predictor-engine" className="space-y-8 pt-4">
-        {/* Section Header & Registered Badge */}
+        {/* Section Header */}
         <div className="text-center space-y-2 max-w-3xl mx-auto">
-          {registeredStudent && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-2">
-              <UserCheck className="h-4 w-4 text-emerald-600" />
-              <span>Registered Student: <strong>{registeredStudent.fullName}</strong> (+91 {registeredStudent.phone})</span>
-              <button
-                onClick={handleSignOut}
-                className="text-[10px] text-slate-500 hover:text-rose-600 underline ml-1"
-                title="Sign out of this session"
-              >
-                (Switch)
-              </button>
-            </div>
-          )}
-
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
             {pageTitle || 'Interactive College & Rank Forecaster 2027'}
           </h2>
@@ -292,10 +301,10 @@ export function PredictorDashboard({
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-xl font-black text-slate-900">
-                    Eligible Colleges &amp; Branches for {registeredStudent.fullName}
+                    Eligible Colleges &amp; Branches
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Calculated against official 2023–2025 closing ranks for your reservation &amp; domicile.
+                    Based on official past cutoffs for your category and state.
                   </p>
                 </div>
               </div>

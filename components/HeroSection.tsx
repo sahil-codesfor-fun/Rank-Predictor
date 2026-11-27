@@ -2,7 +2,6 @@
 
 import React from 'react';
 import {
-  Sparkles,
   ArrowRight,
   TrendingUp,
   Award,
@@ -98,7 +97,7 @@ export function HeroSection({ onSelectScenario }: HeroSectionProps) {
       <div className="max-w-5xl mx-auto text-center space-y-6 sm:space-y-8">
         {/* Trust Pill */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-indigo-700 border border-indigo-200/90 shadow-sm">
-          <Sparkles className="h-4 w-4 text-amber-500 animate-spin-slow" />
+          <span className="w-2 h-2 rounded-full bg-indigo-600 animate-pulse" />
           <span>India’s Most Trusted Student Counseling &amp; Rank Forecaster</span>
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
         </div>
